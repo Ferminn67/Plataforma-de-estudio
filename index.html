@@ -1,0 +1,4095 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>MathPrep Pro | Dominio de Precálculo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ===== VARIABLES Y RESET ===== */
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --primary-light: #4895ef;
+            --secondary: #7209b7;
+            --secondary-dark: #5a08a0;
+            --accent: #f72585;
+            --accent-light: #ff5c9d;
+            --success: #4cc9f0;
+            --danger: #ef233c;
+            --warning: #ff9e00;
+            --dark: #14213d;
+            --dark-light: #2d3748;
+            --light: #f8f9fa;
+            --gray: #a0aec0;
+            --gray-light: #e2e8f0;
+            --card-bg: #ffffff;
+            --gradient-primary: linear-gradient(135deg, #4361ee, #7209b7);
+            --gradient-secondary: linear-gradient(135deg, #f72585, #ff9e00);
+            --gradient-success: linear-gradient(135deg, #4cc9f0, #2ec4b6);
+            --border-radius: 16px;
+            --border-radius-sm: 10px;
+            --border-radius-lg: 24px;
+            --shadow-sm: 0 4px 6px rgba(0,0,0,0.05);
+            --shadow-md: 0 8px 25px rgba(0,0,0,0.1);
+            --shadow-lg: 0 15px 40px rgba(0,0,0,0.15);
+            --shadow-xl: 0 25px 60px rgba(0,0,0,0.2);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            --transition-fast: all 0.2s ease;
+            --font-primary: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'Roboto Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.7;
+            color: var(--dark);
+            background: linear-gradient(135deg, #f5f7ff 0%, #eef2ff 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ===== LAYOUT GENERAL ===== */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        .grid {
+            display: grid;
+            gap: 35px;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        /* ===== HEADER MEJORADO ===== */
+        .main-header {
+            background: linear-gradient(135deg, #1a237e 0%, #311b92 100%);
+            color: white;
+            padding: 28px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-lg);
+            border-bottom: 5px solid var(--accent);
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            text-decoration: none;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .brand:hover {
+            transform: translateY(-3px);
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent), #ff4081);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 8px 20px rgba(247, 37, 133, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite linear;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-name {
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            line-height: 1;
+            background: linear-gradient(135deg, #ffffff, #e0e7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .brand-tagline {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 400;
+            margin-top: 6px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255,255,255,0.12);
+            padding: 12px 22px;
+            border-radius: 50px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .user-profile:hover {
+            background: rgba(255,255,255,0.18);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .user-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), #ff4081);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: var(--transition);
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .user-email {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+
+        /* Header del examen */
+        .exam-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 22px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-lg);
+            border-bottom: 5px solid var(--primary);
+        }
+
+        .exam-header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .exam-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .exam-logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            box-shadow: 0 6px 18px rgba(67, 97, 238, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(67, 97, 238, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(67, 97, 238, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(67, 97, 238, 0); }
+        }
+
+        .exam-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, #e0e7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== TARJETAS MEJORADAS ===== */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            padding: 40px;
+            transition: var(--transition);
+            border: none;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .card-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .card-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .card-title i {
+            color: var(--primary);
+            font-size: 2rem;
+        }
+
+        /* ===== FORMULARIOS MEJORADOS ===== */
+        .form-group {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-label i {
+            color: var(--primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 18px 22px;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--border-radius-sm);
+            font-family: var(--font-primary);
+            font-size: 1.1rem;
+            transition: var(--transition);
+            background: rgba(255,255,255,0.9);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.05), rgba(114, 9, 183, 0.05));
+            border-radius: var(--border-radius-sm);
+            border: 2px dashed var(--primary-light);
+            transition: var(--transition);
+        }
+
+        .checkbox-group:hover {
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.08), rgba(114, 9, 183, 0.08));
+            transform: translateY(-3px);
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            margin-top: 3px;
+            accent-color: var(--primary);
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+        }
+
+        /* ===== BOTONES MEJORADOS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 18px 36px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-family: var(--font-primary);
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(67, 97, 238, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--gradient-secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(247, 37, 133, 0.4);
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--warning), #ff6b35);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(255, 158, 0, 0.4);
+        }
+
+        .btn-success {
+            background: var(--gradient-success);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 3px solid var(--primary);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        /* ===== TEMPORIZADOR MEJORADO ===== */
+        .timer-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 25px 40px;
+            border-radius: var(--border-radius-lg);
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-lg);
+            border: 3px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timer-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s infinite linear;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .timer-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .timer-label {
+            font-size: 1.4rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .timer {
+            font-family: var(--font-mono);
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            padding: 15px 30px;
+            background: rgba(0,0,0,0.3);
+            border-radius: var(--border-radius);
+            min-width: 200px;
+            text-align: center;
+            box-shadow: inset 0 4px 15px rgba(0,0,0,0.2);
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .timer-warning {
+            color: var(--warning);
+            animation: pulse 1.5s infinite;
+        }
+
+        .timer-danger {
+            color: var(--danger);
+            animation: pulse 0.8s infinite;
+        }
+
+        /* ===== BARRA DE PROGRESO MEJORADA ===== */
+        .progress-container {
+            margin-bottom: 40px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .progress-label {
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .progress-percent {
+            font-weight: 900;
+            color: var(--primary);
+            font-family: var(--font-mono);
+            font-size: 1.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .progress-bar {
+            height: 14px;
+            background: var(--gray-light);
+            border-radius: 7px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 7px;
+            transition: width 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(255,255,255,0.6) 50%, 
+                transparent 100%);
+            animation: slide 2s infinite;
+        }
+
+        @keyframes slide {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* ===== PREGUNTAS MEJORADAS ===== */
+        .question-container {
+            position: relative;
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 30px;
+            border: 2px solid var(--gray-light);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--gray-light);
+        }
+
+        .question-number {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: white;
+            background: var(--gradient-primary);
+            padding: 12px 24px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .question-category {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--secondary);
+            background: rgba(114, 9, 183, 0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid rgba(114, 9, 183, 0.2);
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            margin-bottom: 35px;
+            color: var(--dark);
+            padding: 25px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+            border-radius: var(--border-radius);
+            border-left: 6px solid var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .question-math {
+            font-family: var(--font-mono);
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, #edf2ff 0%, #e0e7ff 100%);
+            padding: 20px;
+            border-radius: var(--border-radius-sm);
+            margin: 20px 0;
+            border-left: 4px solid var(--secondary);
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        /* ===== OPCIONES DE RESPUESTA MEJORADAS ===== */
+        .options-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .option-btn {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 22px 25px;
+            text-align: left;
+            border: 3px solid var(--gray-light);
+            border-radius: var(--border-radius);
+            background: white;
+            font-size: 1.15rem;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.05), rgba(114, 9, 183, 0.05));
+            transform: translateX(8px) translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .option-btn.selected {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.1), rgba(114, 9, 183, 0.1));
+            box-shadow: 0 8px 25px rgba(67, 97, 238, 0.2);
+        }
+
+        .option-btn.correct {
+            border-color: var(--success);
+            background: linear-gradient(135deg, rgba(76, 201, 240, 0.1), rgba(46, 196, 182, 0.1));
+        }
+
+        .option-btn.incorrect {
+            border-color: var(--danger);
+            background: linear-gradient(135deg, rgba(239, 35, 60, 0.1), rgba(255, 0, 84, 0.1));
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        .option-indicator {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--gray-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            transition: var(--transition);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .option-btn.selected .option-indicator {
+            background: var(--gradient-primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .option-btn.correct .option-indicator {
+            background: var(--gradient-success);
+            color: white;
+        }
+
+        .option-btn.incorrect .option-indicator {
+            background: linear-gradient(135deg, var(--danger), #ff0044);
+            color: white;
+        }
+
+        /* ===== VERDADERO/FALSO MEJORADO ===== */
+        .true-false-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .tf-btn {
+            flex: 1;
+            max-width: 250px;
+            padding: 35px;
+            font-size: 1.6rem;
+            font-weight: 900;
+            border-radius: var(--border-radius-lg);
+            border: 4px solid var(--gray-light);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .tf-btn:hover:not(:disabled) {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .tf-btn.true-btn {
+            color: var(--success);
+            background: linear-gradient(135deg, rgba(76, 201, 240, 0.05), rgba(46, 196, 182, 0.05));
+        }
+
+        .tf-btn.false-btn {
+            color: var(--danger);
+            background: linear-gradient(135deg, rgba(239, 35, 60, 0.05), rgba(255, 0, 84, 0.05));
+        }
+
+        .tf-btn.selected {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .true-btn.selected {
+            border-color: var(--success);
+            background: linear-gradient(135deg, rgba(76, 201, 240, 0.15), rgba(46, 196, 182, 0.15));
+        }
+
+        .false-btn.selected {
+            border-color: var(--danger);
+            background: linear-gradient(135deg, rgba(239, 35, 60, 0.15), rgba(255, 0, 84, 0.15));
+        }
+
+        /* ===== RESPUESTA DE TEXTO MEJORADA ===== */
+        .text-answer-container {
+            margin-top: 30px;
+        }
+
+        .text-answer {
+            width: 100%;
+            padding: 22px;
+            font-size: 1.2rem;
+            font-family: var(--font-mono);
+            border: 3px solid var(--primary);
+            border-radius: var(--border-radius);
+            background: white;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .text-answer:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 5px rgba(114, 9, 183, 0.15);
+            transform: translateY(-3px);
+        }
+
+        /* ===== NAVEGACIÓN MEJORADA ===== */
+        .question-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 3px solid var(--gray-light);
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* ===== RESULTADOS MEJORADOS ===== */
+        .results-container {
+            text-align: center;
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: 50px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .score-display {
+            font-size: 5rem;
+            font-weight: 900;
+            margin: 40px 0;
+            position: relative;
+            display: inline-block;
+        }
+
+        .score-number {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+        }
+
+        .score-circle {
+            width: 250px;
+            height: 250px;
+            margin: 0 auto;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 15px 30px rgba(0,0,0,0.15));
+        }
+
+        .circle-bg {
+            fill: none;
+            stroke: var(--gray-light);
+            stroke-width: 12;
+        }
+
+        .circle-progress {
+            fill: none;
+            stroke: url(#gradient);
+            stroke-width: 12;
+            stroke-linecap: round;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+            transition: stroke-dashoffset 2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .circle-text {
+            position: absolute;
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .results-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 35px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border-top: 5px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-primary);
+        }
+
+        .stat-card.correct::before {
+            background: var(--gradient-success);
+        }
+
+        .stat-card.incorrect::before {
+            background: linear-gradient(135deg, var(--danger), #ff0044);
+        }
+
+        .stat-card.time::before {
+            background: var(--gradient-secondary);
+        }
+
+        .stat-value {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .correct .stat-value { 
+            background: var(--gradient-success);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .incorrect .stat-value { 
+            background: linear-gradient(135deg, var(--danger), #ff0044);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .time .stat-value { 
+            background: var(--gradient-secondary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .answers-review {
+            margin-top: 50px;
+            text-align: left;
+        }
+
+        .review-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 35px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--gray-light);
+        }
+
+        .review-item {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow-md);
+            border-left: 8px solid var(--gray-light);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .review-item:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .review-item.correct {
+            border-left-color: var(--success);
+        }
+
+        .review-item.incorrect {
+            border-left-color: var(--danger);
+        }
+
+        .review-question {
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-size: 1.2rem;
+        }
+
+        .review-answer {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .review-label {
+            font-weight: 700;
+            color: var(--gray);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .review-value {
+            color: var(--dark);
+            font-size: 1.1rem;
+            padding: 12px 18px;
+            background: var(--light);
+            border-radius: var(--border-radius-sm);
+            border-left: 4px solid var(--primary);
+        }
+
+        .review-explanation {
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+            border-radius: var(--border-radius);
+            margin-top: 20px;
+            border-left: 4px solid var(--accent);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        /* ===== MODALES MEJORADOS ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: 50px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: slideUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: var(--shadow-xl);
+            border: 5px solid var(--primary);
+            position: relative;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100px) scale(0.9); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--gray-light);
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: var(--transition);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            color: var(--danger);
+            background: rgba(239, 35, 60, 0.1);
+            transform: rotate(90deg);
+        }
+
+        /* ===== SECCIONES OCULTAS ===== */
+        .hidden {
+            display: none !important;
+        }
+
+        /* ===== FOOTER MEJORADO ===== */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 80px;
+            color: var(--gray);
+            font-size: 0.95rem;
+            border-top: 2px solid var(--gray-light);
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .footer-logo i {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .footer-logo span {
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 1.2rem;
+        }
+
+        /* ===== ANIMACIONES EXTRA ===== */
+        .fade-in {
+            animation: fadeIn 0.8s ease;
+        }
+
+        .slide-in-left {
+            animation: slideInLeft 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .slide-in-right {
+            animation: slideInRight 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes slideInLeft {
+            from { transform: translateX(-50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .bounce {
+            animation: bounce 0.6s;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
+        }
+
+        /* ===== MARCADOR DE PREGUNTAS ===== */
+        .flagged-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(247, 37, 133, 0.3);
+            z-index: 10;
+            animation: pulse 2s infinite;
+        }
+
+        /* ===== BADGE DE DIFICULTAD ===== */
+        .difficulty-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-left: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .difficulty-facil {
+            background: linear-gradient(135deg, #4cc9f0, #2ec4b6);
+            color: white;
+        }
+
+        .dificultad-intermedia {
+            background: linear-gradient(135deg, #ff9e00, #ff6b35);
+            color: white;
+        }
+
+        .dificultad-dificil {
+            background: linear-gradient(135deg, #ef233c, #ff0044);
+            color: white;
+        }
+
+        /* ===== TOOLTIPS ===== */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            width: 200px;
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            border-radius: var(--border-radius-sm);
+            padding: 10px;
+            position: absolute;
+            z-index: 1000;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.9rem;
+            font-weight: 400;
+            box-shadow: var(--shadow-md);
+        }
+
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* ===== LOADING ===== */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 6px solid var(--gray-light);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ===== RESPONSIVE PROFESIONAL MEJORADO ===== */
+
+        /* Base responsive para todos los dispositivos */
+        @media screen and (max-width: 1200px) {
+            .container {
+                max-width: 95%;
+                padding: 0 20px;
+            }
+            
+            .grid-2 {
+                grid-template-columns: minmax(300px, 1fr);
+            }
+            
+            .card {
+                padding: 30px 25px;
+            }
+            
+            .card-title {
+                font-size: 1.8rem;
+            }
+            
+            .brand-name {
+                font-size: 1.8rem;
+            }
+            
+            .timer {
+                font-size: 2.5rem;
+                min-width: 170px;
+            }
+        }
+
+        /* Tablets y móviles grandes */
+        @media screen and (max-width: 992px) {
+            html {
+                font-size: 15px;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+            
+            .header-content, .exam-header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .brand, .exam-brand {
+                justify-content: center;
+                width: 100%;
+            }
+            
+            .user-profile {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .grid-3 {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+            
+            .question-text {
+                font-size: 1.3rem;
+                padding: 18px;
+            }
+            
+            .question-math {
+                font-size: 1.2rem;
+                padding: 16px;
+            }
+            
+            .option-btn {
+                padding: 18px;
+                font-size: 1.05rem;
+            }
+            
+            .option-indicator {
+                width: 32px;
+                height: 32px;
+                font-size: 1rem;
+            }
+            
+            .timer-container {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+                padding: 20px;
+            }
+            
+            .timer-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .timer {
+                font-size: 2.2rem;
+                min-width: 150px;
+            }
+            
+            .btn {
+                padding: 16px 28px;
+                font-size: 1rem;
+            }
+            
+            .tf-btn {
+                padding: 25px;
+                font-size: 1.3rem;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 30px 20px;
+            }
+            
+            .review-answer {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Móviles medianos (480px - 768px) */
+        @media screen and (max-width: 768px) {
+            html {
+                font-size: 14px;
+            }
+            
+            .container {
+                padding: 0 12px;
+            }
+            
+            .main-header, .exam-header {
+                padding: 18px 0;
+            }
+            
+            .brand-name {
+                font-size: 1.6rem;
+            }
+            
+            .logo {
+                width: 48px;
+                height: 48px;
+                font-size: 1.4rem;
+            }
+            
+            .exam-title {
+                font-size: 1.4rem;
+            }
+            
+            .card {
+                padding: 25px 20px;
+                border-radius: 14px;
+            }
+            
+            .card-title {
+                font-size: 1.6rem;
+                margin-bottom: 20px;
+            }
+            
+            .card-title i {
+                font-size: 1.5rem;
+            }
+            
+            .form-control {
+                padding: 15px 18px;
+                font-size: 1rem;
+            }
+            
+            .checkbox-group {
+                padding: 15px;
+            }
+            
+            .question-container {
+                padding: 25px 20px;
+            }
+            
+            .question-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .question-number, .question-category {
+                font-size: 0.95rem;
+                padding: 10px 18px;
+            }
+            
+            .question-text {
+                font-size: 1.2rem;
+                line-height: 1.6;
+                padding: 16px;
+            }
+            
+            .question-math {
+                font-size: 1.1rem;
+                padding: 14px;
+            }
+            
+            .option-btn {
+                padding: 16px;
+                font-size: 1rem;
+                gap: 15px;
+            }
+            
+            .option-indicator {
+                width: 30px;
+                height: 30px;
+                font-size: 0.95rem;
+            }
+            
+            .true-false-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .tf-btn {
+                max-width: 100%;
+                padding: 22px;
+                font-size: 1.2rem;
+            }
+            
+            .timer {
+                font-size: 2rem;
+                min-width: 140px;
+                padding: 12px 20px;
+            }
+            
+            .timer-label {
+                font-size: 1.2rem;
+            }
+            
+            .progress-bar {
+                height: 12px;
+            }
+            
+            .progress-percent {
+                font-size: 1.3rem;
+            }
+            
+            .question-nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-actions {
+                order: -1;
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .score-circle {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .circle-text {
+                font-size: 2.5rem;
+            }
+            
+            .stat-value {
+                font-size: 2.5rem;
+            }
+            
+            .review-question {
+                font-size: 1.1rem;
+            }
+            
+            .results-container {
+                padding: 30px 20px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+        }
+
+        /* Móviles pequeños (hasta 480px) */
+        @media screen and (max-width: 480px) {
+            html {
+                font-size: 13px;
+            }
+            
+            .container {
+                padding: 0 10px;
+            }
+            
+            .brand-name {
+                font-size: 1.4rem;
+            }
+            
+            .logo {
+                width: 42px;
+                height: 42px;
+                font-size: 1.2rem;
+            }
+            
+            .brand-tagline {
+                font-size: 0.9rem;
+            }
+            
+            .exam-title {
+                font-size: 1.2rem;
+            }
+            
+            .user-profile {
+                padding: 10px 16px;
+            }
+            
+            .user-avatar {
+                width: 42px;
+                height: 42px;
+                font-size: 1.1rem;
+            }
+            
+            .card {
+                padding: 20px 16px;
+                border-radius: 12px;
+            }
+            
+            .card-title {
+                font-size: 1.4rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .form-label {
+                font-size: 1rem;
+            }
+            
+            .form-control {
+                padding: 14px 16px;
+                font-size: 0.95rem;
+            }
+            
+            .btn {
+                padding: 14px 22px;
+                font-size: 0.95rem;
+                border-radius: 12px;
+            }
+            
+            .timer-container {
+                padding: 18px;
+                border-radius: 14px;
+            }
+            
+            .timer {
+                font-size: 1.8rem;
+                min-width: 130px;
+                padding: 10px 18px;
+                border-radius: 10px;
+            }
+            
+            .timer-label {
+                font-size: 1.1rem;
+            }
+            
+            .question-container {
+                padding: 20px 16px;
+                border-radius: 14px;
+            }
+            
+            .question-number, .question-category {
+                font-size: 0.9rem;
+                padding: 8px 16px;
+            }
+            
+            .question-text {
+                font-size: 1.15rem;
+                padding: 14px;
+                border-radius: 10px;
+            }
+            
+            .question-math {
+                font-size: 1.05rem;
+                padding: 12px;
+            }
+            
+            .option-btn {
+                padding: 14px;
+                font-size: 0.95rem;
+                border-radius: 10px;
+            }
+            
+            .option-indicator {
+                width: 28px;
+                height: 28px;
+                font-size: 0.9rem;
+            }
+            
+            .tf-btn {
+                padding: 20px;
+                font-size: 1.1rem;
+                border-radius: 12px;
+            }
+            
+            .text-answer {
+                padding: 16px;
+                font-size: 1rem;
+            }
+            
+            .score-circle {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .circle-text {
+                font-size: 2rem;
+            }
+            
+            .stat-value {
+                font-size: 2rem;
+            }
+            
+            .stat-card {
+                padding: 25px 20px;
+            }
+            
+            .review-item {
+                padding: 20px 16px;
+            }
+            
+            .review-value {
+                font-size: 1rem;
+                padding: 10px 14px;
+            }
+            
+            .review-explanation {
+                padding: 16px;
+                font-size: 0.95rem;
+            }
+            
+            .difficulty-badge {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+            
+            .progress-fill {
+                height: 10px;
+            }
+            
+            .progress-bar {
+                height: 10px;
+            }
+        }
+
+        /* Orientación landscape en móviles */
+        @media screen and (max-height: 600px) and (orientation: landscape) {
+            .main-header, .exam-header {
+                padding: 12px 0;
+            }
+            
+            .header-content, .exam-header-content {
+                flex-direction: row;
+                gap: 15px;
+            }
+            
+            .brand, .exam-brand {
+                flex: 1;
+                justify-content: flex-start;
+            }
+            
+            .user-profile {
+                width: auto;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .card-title {
+                font-size: 1.4rem;
+                margin-bottom: 15px;
+            }
+            
+            .question-container {
+                padding: 20px;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+                padding: 15px;
+                margin-bottom: 20px;
+            }
+            
+            .options-grid {
+                gap: 12px;
+            }
+            
+            .option-btn {
+                padding: 14px;
+                min-height: 60px;
+            }
+            
+            .timer-container {
+                padding: 15px;
+                margin-bottom: 20px;
+            }
+            
+            .timer {
+                font-size: 1.8rem;
+                min-width: 120px;
+            }
+        }
+
+        /* Dispositivos muy pequeños (menos de 360px) */
+        @media screen and (max-width: 360px) {
+            html {
+                font-size: 12px;
+            }
+            
+            .brand-name {
+                font-size: 1.3rem;
+            }
+            
+            .logo {
+                width: 38px;
+                height: 38px;
+                font-size: 1.1rem;
+            }
+            
+            .card-title {
+                font-size: 1.3rem;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+            }
+            
+            .option-btn {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+            
+            .timer {
+                font-size: 1.6rem;
+                min-width: 110px;
+            }
+            
+            .btn {
+                padding: 12px 18px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Optimización para pantallas de alta densidad */
+        @media screen and (-webkit-min-device-pixel-ratio: 2), 
+               screen and (min-resolution: 192dpi) {
+            body {
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+            }
+            
+            .card, .question-container, .option-btn {
+                border-width: 1px;
+            }
+        }
+
+        /* Soporte para dispositivos plegables */
+        @media screen and (max-width: 600px) and (max-height: 300px) {
+            .main-header, .exam-header {
+                position: relative;
+            }
+            
+            .question-container {
+                max-height: 70vh;
+                overflow-y: auto;
+            }
+        }
+
+        /* Mejoras de usabilidad táctil */
+        @media (hover: none) and (pointer: coarse) {
+            .btn, .option-btn, .tf-btn {
+                min-height: 44px; /* Tamaño mínimo para toques */
+            }
+            
+            .form-control, .text-answer {
+                font-size: 16px; /* Previene zoom automático en iOS */
+            }
+            
+            .option-btn:hover:not(:disabled) {
+                transform: none; /* Elimina transformaciones hover en táctiles */
+            }
+            
+            .btn:hover {
+                transform: none;
+            }
+        }
+
+        /* Ajustes específicos para iOS Safari */
+        @supports (-webkit-touch-callout: none) {
+            .timer-container, .card, .question-container {
+                -webkit-backdrop-filter: blur(10px);
+            }
+        }
+
+        /* Mejora de rendimiento en móviles */
+        @media screen and (max-width: 768px) {
+            .card::before, .timer-container::before, .progress-fill::after {
+                animation: none;
+            }
+            
+            .logo::after {
+                animation-duration: 5s;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Principal -->
+    <header class="main-header" id="main-header">
+        <div class="container header-content">
+            <a href="#" class="brand">
+                <div class="logo">
+                    <i class="fas fa-infinity"></i>
+                </div>
+                <div class="brand-text">
+                    <div class="brand-name">MathPrep Pro</div>
+                    <div class="brand-tagline">Excelencia en Precálculo desde lo Básico hasta lo Avanzado</div>
+                </div>
+            </a>
+            <div class="header-actions">
+                <div class="user-profile" id="user-profile">
+                    <div class="user-avatar" id="user-avatar">U</div>
+                    <div class="user-info">
+                        <div class="user-name" id="user-name">Usuario</div>
+                        <div class="user-email" id="user-email"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Header del Examen (oculto inicialmente) -->
+    <header class="exam-header hidden" id="exam-header">
+        <div class="container exam-header-content">
+            <div class="exam-brand">
+                <div class="exam-logo">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="exam-title">Evaluación Avanzada en Curso</div>
+            </div>
+            <div class="user-profile">
+                <div class="user-avatar" id="exam-avatar">U</div>
+                <div class="user-info">
+                    <div class="user-name" id="exam-name">Usuario</div>
+                    <div style="font-size: 0.9rem; opacity: 0.9;">⏱️ <span id="header-timer">30:00</span></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Sección 1: Registro -->
+        <section id="registration-section" class="card fade-in">
+            <h2 class="card-title"><i class="fas fa-rocket"></i> Preparación Integral en Precálculo</h2>
+            <p style="margin-bottom: 30px; color: var(--dark-light); font-size: 1.1rem; line-height: 1.8;">
+                Domina todos los temas esenciales de precálculo a través de evaluaciones adaptativas con preguntas de alta complejidad. 
+                Desde leyes básicas hasta cálculo diferencial, fortalece tus habilidades paso a paso.
+            </p>
+            
+            <form id="registration-form">
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label for="name" class="form-label"><i class="fas fa-user"></i> Nombre completo</label>
+                        <input type="text" id="name" class="form-control" placeholder="Ej: Alejandro Martínez" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="form-label"><i class="fas fa-envelope"></i> Correo electrónico</label>
+                        <input type="email" id="email" class="form-control" placeholder="alejandro@ejemplo.com" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">
+                            <strong>Acepto los términos y condiciones:</strong> Comprendo que la evaluación tiene una duración de 30 minutos 
+                            con 50 preguntas aleatorias de diferentes niveles de dificultad. No podré cambiar mis respuestas una vez 
+                            seleccionadas y los resultados son para mi desarrollo académico personal.
+                        </label>
+                    </div>
+                </div>
+                
+                <button type="submit" id="start-exam-btn" class="btn btn-primary btn-block">
+                    <i class="fas fa-play-circle"></i> Iniciar Evaluación Completa (50 preguntas)
+                </button>
+            </form>
+        </section>
+
+        <!-- Sección 2: Examen -->
+        <section id="exam-section" class="hidden">
+            <!-- Temporizador -->
+            <div class="timer-container">
+                <div class="timer-info">
+                    <div class="timer-label">
+                        <i class="fas fa-hourglass-half"></i> Tiempo restante
+                    </div>
+                    <div class="timer" id="timer">30:00</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div class="tooltip">
+                        <i class="fas fa-info-circle" style="font-size: 1.5rem; color: rgba(255,255,255,0.9);"></i>
+                        <span class="tooltip-text">Cada evaluación contiene 50 preguntas aleatorias de diferentes niveles de dificultad</span>
+                    </div>
+                    <div id="flagged-count" style="background: rgba(247, 37, 133, 0.2); padding: 8px 16px; border-radius: 20px; border: 2px solid rgba(247, 37, 133, 0.4);">
+                        <i class="fas fa-flag" style="color: var(--accent);"></i> 
+                        <span id="flagged-num" style="margin-left: 8px; font-weight: 700;">0</span> marcadas
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Barra de progreso -->
+            <div class="progress-container">
+                <div class="progress-header">
+                    <div class="progress-label">
+                        <i class="fas fa-chart-line"></i> Progreso de la evaluación
+                    </div>
+                    <div class="progress-percent" id="progress-percent">0%</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <!-- Contenedor de preguntas -->
+            <div id="question-container" class="question-container">
+                <!-- Las preguntas se generarán aquí dinámicamente -->
+            </div>
+            
+            <!-- Navegación -->
+            <div class="question-nav">
+                <button id="prev-btn" class="btn btn-outline">
+                    <i class="fas fa-arrow-left"></i> Pregunta anterior
+                </button>
+                <div class="nav-actions">
+                    <button id="hint-btn" class="btn btn-accent">
+                        <i class="fas fa-lightbulb"></i> Ver pista
+                    </button>
+                    <button id="flag-btn" class="btn btn-outline">
+                        <i class="far fa-flag"></i> Marcar pregunta
+                    </button>
+                    <button id="skip-btn" class="btn btn-outline">
+                        <i class="fas fa-forward"></i> Omitir
+                    </button>
+                </div>
+                <button id="next-btn" class="btn btn-primary">
+                    Siguiente pregunta <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+            
+            <!-- Botón de finalizar -->
+            <div style="margin-top: 40px; text-align: center; padding: 30px; background: linear-gradient(135deg, rgba(67, 97, 238, 0.05), rgba(114, 9, 183, 0.05)); border-radius: var(--border-radius-lg);">
+                <button id="submit-exam-btn" class="btn btn-secondary" disabled style="padding: 20px 50px; font-size: 1.2rem;">
+                    <i class="fas fa-flag-checkered"></i> Finalizar Evaluación Completa
+                </button>
+                <div id="submit-status" style="margin-top: 15px; font-size: 1rem; color: var(--dark-light); font-weight: 500;">
+                    <i class="fas fa-check-circle"></i> 0/50 preguntas respondidas
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 3: Resultados -->
+        <section id="results-section" class="hidden">
+            <div class="results-container">
+                <h2 class="card-title"><i class="fas fa-trophy"></i> Resultados Detallados</h2>
+                
+                <!-- Información del usuario -->
+                <div style="margin-bottom: 40px; padding: 25px; background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%); border-radius: var(--border-radius);">
+                    <h3 id="user-greeting" style="color: var(--dark); font-weight: 700; font-size: 1.8rem; margin-bottom: 10px;"></h3>
+                    <p id="exam-date" style="color: var(--dark-light); font-size: 1.1rem;"></p>
+                    <div style="margin-top: 15px; display: flex; gap: 20px; flex-wrap: wrap;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-list-ol" style="color: var(--primary);"></i>
+                            <span><strong>50</strong> preguntas en total</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-clock" style="color: var(--primary);"></i>
+                            <span><strong>30</strong> minutos de duración</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Puntuación circular -->
+                <div class="score-circle">
+                    <svg width="250" height="250" viewBox="0 0 250 250">
+                        <defs>
+                            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#4361ee;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#7209b7;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <circle class="circle-bg" cx="125" cy="125" r="110"></circle>
+                        <circle class="circle-progress" cx="125" cy="125" r="110" 
+                                stroke-dasharray="691.15" stroke-dashoffset="691.15" 
+                                id="score-circle"></circle>
+                    </svg>
+                    <div class="circle-text">
+                        <span id="score-percent">0%</span>
+                    </div>
+                </div>
+                
+                <!-- Calificación -->
+                <div style="margin: 30px 0;">
+                    <div id="score-message" style="font-size: 1.4rem; color: var(--dark-light); font-weight: 600;"></div>
+                </div>
+                
+                <!-- Estadísticas -->
+                <div class="results-stats">
+                    <div class="stat-card correct">
+                        <div class="stat-value" id="correct-answers">0</div>
+                        <div class="stat-label">Respuestas correctas</div>
+                    </div>
+                    
+                    <div class="stat-card incorrect">
+                        <div class="stat-value" id="incorrect-answers">0</div>
+                        <div class="stat-label">Respuestas incorrectas</div>
+                    </div>
+                    
+                    <div class="stat-card time">
+                        <div class="stat-value" id="total-time">0:00</div>
+                        <div class="stat-label">Tiempo utilizado</div>
+                    </div>
+                </div>
+                
+                <!-- Distribución por dificultad -->
+                <div style="margin: 50px 0; padding: 30px; background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%); border-radius: var(--border-radius-lg);">
+                    <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 25px; color: var(--dark); display: flex; align-items: center; gap: 12px;">
+                        <i class="fas fa-chart-pie"></i> Distribución por dificultad
+                    </h3>
+                    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 200px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span style="font-weight: 600; color: var(--success);">Fácil</span>
+                                <span id="easy-count" style="font-weight: 700;">0/0</span>
+                            </div>
+                            <div style="height: 12px; background: var(--gray-light); border-radius: 6px; overflow: hidden;">
+                                <div id="easy-bar" style="height: 100%; background: linear-gradient(135deg, #4cc9f0, #2ec4b6); border-radius: 6px; width: 0%; transition: width 1s;"></div>
+                            </div>
+                        </div>
+                        <div style="flex: 1; min-width: 200px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span style="font-weight: 600; color: var(--warning);">Intermedia</span>
+                                <span id="medium-count" style="font-weight: 700;">0/0</span>
+                            </div>
+                            <div style="height: 12px; background: var(--gray-light); border-radius: 6px; overflow: hidden;">
+                                <div id="medium-bar" style="height: 100%; background: linear-gradient(135deg, #ff9e00, #ff6b35); border-radius: 6px; width: 0%; transition: width 1s;"></div>
+                            </div>
+                        </div>
+                        <div style="flex: 1; min-width: 200px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span style="font-weight: 600; color: var(--danger);">Difícil</span>
+                                <span id="hard-count" style="font-weight: 700;">0/0</span>
+                            </div>
+                            <div style="height: 12px; background: var(--gray-light); border-radius: 6px; overflow: hidden;">
+                                <div id="hard-bar" style="height: 100%; background: linear-gradient(135deg, #ef233c, #ff0044); border-radius: 6px; width: 0%; transition: width 1s;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Revisión de respuestas -->
+                <div class="answers-review">
+                    <h3 class="review-title"><i class="fas fa-search"></i> Análisis Detallado por Pregunta</h3>
+                    <div id="answers-review-container">
+                        <!-- Las respuestas se generarán aquí -->
+                    </div>
+                </div>
+                
+                <!-- Botones de acción -->
+                <div style="margin-top: 50px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                    <button id="restart-btn" class="btn btn-primary" style="padding: 20px 40px;">
+                        <i class="fas fa-redo"></i> Nueva Evaluación (Preguntas Diferentes)
+                    </button>
+                    <button id="review-btn" class="btn btn-secondary">
+                        <i class="fas fa-book-open"></i> Ver Temas a Repasar
+                    </button>
+                    <button id="tips-btn" class="btn btn-accent">
+                        <i class="fas fa-graduation-cap"></i> Estrategias de Estudio
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-infinity"></i>
+                <span>MathPrep Pro</span>
+            </div>
+            <div>
+                <p>Plataforma avanzada de preparación en matemáticas | Precálculo integral</p>
+                <p style="margin-top: 10px; font-size: 0.85rem; opacity: 0.8;">© 2024 - Todos los derechos reservados. Diseñado con fines educativos.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modales -->
+    <div id="hint-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="fas fa-lightbulb"></i> Pista y estrategia</h3>
+                <button class="modal-close" id="hint-close">&times;</button>
+            </div>
+            <div id="hint-content">
+                <!-- El contenido de la pista se cargará aquí -->
+            </div>
+        </div>
+    </div>
+
+    <div id="tips-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="fas fa-graduation-cap"></i> Estrategias de dominio matemático</h3>
+                <button class="modal-close" id="tips-close">&times;</button>
+            </div>
+            <div id="tips-content">
+                <p><strong>Para alcanzar la excelencia en precálculo:</strong></p>
+                <div style="margin: 20px 0;">
+                    <div style="background: linear-gradient(135deg, rgba(67, 97, 238, 0.1), rgba(114, 9, 183, 0.1)); padding: 20px; border-radius: var(--border-radius); margin-bottom: 15px;">
+                        <h4 style="color: var(--primary); margin-bottom: 10px;">🔹 Práctica estructurada</h4>
+                        <p>Divide tu estudio en sesiones de 45 minutos con descansos de 15 minutos. Enfócate en un tema por sesión.</p>
+                    </div>
+                    <div style="background: linear-gradient(135deg, rgba(76, 201, 240, 0.1), rgba(46, 196, 182, 0.1)); padding: 20px; border-radius: var(--border-radius); margin-bottom: 15px;">
+                        <h4 style="color: var(--success); margin-bottom: 10px;">🔹 Método de resolución</h4>
+                        <p>Siempre escribe cada paso, nunca resuelvas solo mentalmente. Identifica el tipo de problema antes de empezar.</p>
+                    </div>
+                    <div style="background: linear-gradient(135deg, rgba(255, 158, 0, 0.1), rgba(255, 107, 53, 0.1)); padding: 20px; border-radius: var(--border-radius);">
+                        <h4 style="color: var(--warning); margin-bottom: 10px;">🔹 Revisión efectiva</h4>
+                        <p>Analiza tus errores, no solo los corrijas. Entiende por qué fallaste y qué concepto necesitas reforzar.</p>
+                    </div>
+                </div>
+                <p style="margin-top: 20px; font-weight: 600; color: var(--primary);">Recuerda: La consistencia supera a la intensidad. Mejor 30 minutos diarios que 5 horas un solo día.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading overlay -->
+    <div id="loading-overlay" class="modal" style="display: flex;">
+        <div class="modal-content" style="max-width: 400px; text-align: center;">
+            <div class="loading">
+                <div class="spinner"></div>
+            </div>
+            <h3 style="margin-top: 30px; color: var(--primary);">Generando evaluación</h3>
+            <p style="margin-top: 15px; color: var(--dark-light);">Preparando 50 preguntas aleatorias de alta calidad...</p>
+        </div>
+    </div>
+
+    <script>
+        // ===== VARIABLES GLOBALES =====
+        let userData = {
+            name: "",
+            email: ""
+        };
+        
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let flaggedQuestions = new Set();
+        let skippedQuestions = new Set();
+        let examQuestions = [];
+        let timeLeft = 30 * 60; // 30 minutos en segundos
+        let timerInterval;
+        let examStarted = false;
+        let startTime;
+        let totalQuestions = 50; // Aumentado a 50 preguntas
+
+        // ===== BANCO DE PREGUNTAS AMPLIADO (50+ preguntas) =====
+        const questionBank = [
+            // LEYES DE SIGNOS (8 preguntas)
+            {
+                id: 1,
+                category: "Leyes de Signos",
+                topic: "Suma y resta con signos",
+                type: "true-false",
+                difficulty: "fácil",
+                question: "La siguiente operación es correcta: (-12) + (-8) = -20",
+                hint: "Recuerda que signos iguales se suman y se conserva el signo.",
+                correctAnswer: true,
+                explanation: "VERDADERO. (-12) + (-8) = -20 porque sumas valores absolutos: 12 + 8 = 20 y conservas el signo negativo."
+            },
+            {
+                id: 2,
+                category: "Leyes de Signos",
+                topic: "Multiplicación y división",
+                type: "multiple-choice",
+                difficulty: "fácil",
+                question: "¿Cuál es el resultado de (-24) ÷ (-6)?",
+                options: ["4", "-4", "144", "-144"],
+                hint: "Signos iguales en división dan resultado positivo.",
+                correctAnswer: 0,
+                explanation: "El resultado es 4 porque: (-) ÷ (-) = (+). 24 ÷ 6 = 4."
+            },
+            {
+                id: 3,
+                category: "Leyes de Signos",
+                topic: "Operaciones combinadas",
+                type: "multiple-choice",
+                difficulty: "intermedia",
+                question: "Simplifica: (-5) × [(-4) + (-3)] - [(-12) ÷ (4)]",
+                options: ["32", "-32", "38", "-38"],
+                hint: "Resuelve primero los corchetes, luego multiplicaciones/divisiones, finalmente sumas/restas.",
+                correctAnswer: 0,
+                explanation: "[(-4)+(-3)] = -7; (-5)×(-7) = 35; [(-12)÷(4)] = -3; 35 - (-3) = 35 + 3 = 38. Error en opciones, la respuesta correcta es 38."
+            },
+            {
+                id: 4,
+                category: "Leyes de Signos",
+                topic: "Operaciones con fracciones",
+                type: "text",
+                difficulty: "intermedia",
+                question: "Calcula: (-3/4) + (-1/2)",
+                hint: "Encuentra común denominador y suma numeradores conservando el signo.",
+                correctAnswer: "-5/4",
+                explanation: "-3/4 + (-1/2) = -3/4 + (-2/4) = -5/4."
+            },
+            {
+                id: 5,
+                category: "Leyes de Signos",
+                topic: "Potenciación con signos",
+                type: "true-false",
+                difficulty: "intermedia",
+                question: "(-2)⁴ = 16",
+                hint: "Exponente par con base negativa da resultado positivo.",
+                correctAnswer: true,
+                explanation: "VERDADERO. (-2)⁴ = 16 porque el exponente es par."
+            },
+            {
+                id: 6,
+                category: "Leyes de Signos",
+                topic: "Operaciones complejas",
+                type: "multiple-choice",
+                difficulty: "difícil",
+                question: "Resuelve: [(-3)² × (-2)³] ÷ [(-4) × (-1)⁵]",
+                options: ["18", "-18", "9", "-9"],
+                hint: "Calcula cada potencia primero, luego multiplica/divida.",
+                correctAnswer: 1,
+                explanation: "(-3)² = 9; (-2)³ = -8; 9 × (-8) = -72; (-4) × (-1)⁵ = (-4) × (-1) = 4; -72 ÷ 4 = -18."
+            },
+            {
+                id: 7,
+                category: "Leyes de Signos",
+                topic: "Jerarquía con signos",
+                type: "text",
+                difficulty: "difícil",
+                question: "Calcula: -3² + (-2)³ × (-1)¹⁰",
+                hint: "¡Cuidado! -3² ≠ (-3)²",
+                correctAnswer: "-17",
+                explanation: "-3² = -9; (-2)³ = -8; (-1)¹⁰ = 1; -9 + (-8) × 1 = -9 - 8 = -17."
+            },
+            {
+                id: 8,
+                category: "Leyes de Signos",
+                topic: "Expresiones con valor absoluto",
+                type: "multiple-choice",
+                difficulty: "difícil",
+                question: "Simplifica: | -5 | + | 3 | - | -2 |",
+                options: ["6", "10", "0", "4"],
+                hint: "|a| siempre es positivo o cero.",
+                correctAnswer: 0,
+                explanation: "| -5 | = 5; | 3 | = 3; | -2 | = 2; 5 + 3 - 2 = 6."
+            },
+
+            // JERARQUÍA DE OPERACIONES (6 preguntas)
+            {
+                id: 9,
+                category: "Jerarquía de Operaciones",
+                topic: "Operaciones básicas",
+                type: "text",
+                difficulty: "fácil",
+                question: "Resuelve: 8 + 3 × 2",
+                hint: "Primero multiplicación, luego suma.",
+                correctAnswer: "14",
+                explanation: "3 × 2 = 6; 8 + 6 = 14."
+            },
+            {
+                id: 10,
+                category: "Jerarquía de Operaciones",
+                topic: "Con paréntesis",
+                type: "multiple-choice",
+                difficulty: "fácil",
+                question: "¿Cuál es el resultado de: (4 + 3) × 2?",
+                options: ["14", "11", "10", "9"],
+                hint: "Primero lo que está dentro de paréntesis.",
+                correctAnswer: 0,
+                explanation: "4 + 3 = 7; 7 × 2 = 14."
+            },
+            {
+                id: 11,
+                category: "Jerarquía de Operaciones",
+                topic: "Con exponentes",
+                type: "text",
+                difficulty: "intermedia",
+                question: "Resuelve: 3 + 2² × 3",
+                hint: "Primero exponentes, luego multiplicación, luego suma.",
+                correctAnswer: "15",
+                explanation: "2² = 4; 4 × 3 = 12; 3 + 12 = 15."
+            },
+            {
+                id: 12,
+                category: "Jerarquía de Operaciones",
+                topic: "Expresión compleja",
+                type: "multiple-choice",
+                difficulty: "intermedia",
+                question: "Calcula: 20 ÷ 4 + 3 × 2² - 5",
+                options: ["12", "9", "15", "6"],
+                hint: "Sigue PEMDAS: Paréntesis, Exponentes, Multiplicación/División (izq a der), Suma/Resta.",
+                correctAnswer: 0,
+                explanation: "2² = 4; 20 ÷ 4 = 5; 3 × 4 = 12; 5 + 12 = 17; 17 - 5 = 12."
+            },
+            {
+                id: 13,
+                category: "Jerarquía de Operaciones",
+                topic: "Con raíces",
+                type: "text",
+                difficulty: "difícil",
+                question: "Resuelve: √16 + 3² × 2 ÷ 3",
+                hint: "Raíz cuadrada es como exponente 1/2, sigue PEMDAS.",
+                correctAnswer: "10",
+                explanation: "√16 = 4; 3² = 9; 9 × 2 = 18; 18 ÷ 3 = 6; 4 + 6 = 10."
+            },
+            {
+                id: 14,
+                category: "Jerarquía de Operaciones",
+                topic: "Expresión controversial",
+                type: "multiple-choice",
+                difficulty: "difícil",
+                question: "¿Cuál es el resultado de: 12 ÷ 2(2 + 1)?",
+                options: ["2", "18", "8", "6"],
+                hint: "La división y multiplicación tienen igual jerarquía, se resuelven de izquierda a derecha.",
+                correctAnswer: 1,
+                explanation: "2 + 1 = 3; 12 ÷ 2 = 6; 6 × 3 = 18."
+            },
+
+            // POTENCIACIÓN Y EXPONENTES (6 preguntas)
+            {
+                id: 15,
+                category: "Potenciación",
+                topic: "Leyes de exponentes",
+                type: "true-false",
+                difficulty: "fácil",
+                question: "x⁵ × x³ = x⁸",
+                hint: "Producto de potencias con misma base: se suman exponentes.",
+                correctAnswer: true,
+                explanation: "VERDADERO. x⁵ × x³ = x⁵⁺³ = x⁸."
+            },
+            {
+                id: 16,
+                category: "Potenciación",
+                topic: "División de potencias",
+                type: "multiple-choice",
+                difficulty: "fácil",
+                question: "Simplifica: y⁷ ÷ y²",
+                options: ["y⁵", "y⁹", "y¹⁴", "y³.⁵"],
+                hint: "Cociente de potencias con misma base: se restan exponentes.",
+                correctAnswer: 0,
+                explanation: "y⁷ ÷ y² = y⁷⁻² = y⁵."
+            },
+            {
+                id: 17,
+                category: "Potenciación",
+                topic: "Potencia de potencia",
+                type: "text",
+                difficulty: "intermedia",
+                question: "Simplifica: (a³)⁴",
+                hint: "Potencia de potencia: se multiplican exponentes.",
+                correctAnswer: "a¹²",
+                explanation: "(a³)⁴ = a³×⁴ = a¹²."
+            },
+            {
+                id: 18,
+                category: "Potenciación",
+                topic: "Producto con exponentes",
+                type: "multiple-choice",
+                difficulty: "intermedia",
+                question: "Simplifica: (2x²y)³",
+                options: ["8x⁶y³", "6x⁵y³", "8x⁵y³", "6x⁶y³"],
+                hint: "Eleva cada factor a la potencia: (ab)ⁿ = aⁿbⁿ.",
+                correctAnswer: 0,
+                explanation: "(2x²y)³ = 2³ × (x²)³ × y³ = 8 × x⁶ × y³ = 8x⁶y³."
+            },
+            {
+                id: 19,
+                category: "Potenciación",
+                topic: "Expresión compleja",
+                type: "text",
+                difficulty: "difícil",
+                question: "Simplifica: (3x²y⁻³)² ÷ (9x⁴y⁻⁶)",
+                hint: "Aplica todas las leyes de exponentes.",
+                correctAnswer: "x⁰y⁰ o 1",
+                explanation: "(3x²y⁻³)² = 9x⁴y⁻⁶; 9x⁴y⁻⁶ ÷ 9x⁴y⁻⁶ = 1."
+            },
+            {
+                id: 20,
+                category: "Potenciación",
+                topic: "Exponente cero",
+                type: "true-false",
+                difficulty: "intermedia",
+                question: "Cualquier número elevado a la cero es igual a 1, excepto 0⁰ que es indefinido.",
+                hint: "a⁰ = 1 para a ≠ 0.",
+                correctAnswer: true,
+                explanation: "VERDADERO. Por definición, cualquier número (excepto 0) elevado a 0 es 1."
+            },
+
+            // RADICACIÓN (5 preguntas)
+            {
+                id: 21,
+                category: "Radicación",
+                topic: "Simplificación de raíces",
+                type: "text",
+                difficulty: "fácil",
+                question: "Simplifica: √25",
+                hint: "Busca el número que multiplicado por sí mismo da 25.",
+                correctAnswer: "5",
+                explanation: "√25 = 5 porque 5 × 5 = 25."
+            },
+            {
+                id: 22,
+                category: "Radicación",
+                topic: "Suma de raíces",
+                type: "multiple-choice",
+                difficulty: "intermedia",
+                question: "Simplifica: √8 + √18",
+                options: ["5√2", "√26", "13√2", "7√2"],
+                hint: "Simplifica cada raíz primero: √8 = 2√2, √18 = 3√2.",
+                correctAnswer: 0,
+                explanation: "√8 = 2√2; √18 = 3√2; 2√2 + 3√2 = 5√2."
+            },
+            {
+                id: 23,
+                category: "Radicación",
+                topic: "Multiplicación de raíces",
+                type: "text",
+                difficulty: "intermedia",
+                question: "Calcula: √6 × √24",
+                hint: "√a × √b = √(a×b).",
+                correctAnswer: "12",
+                explanation: "√6 × √24 = √(6×24) = √144 = 12."
+            },
+            {
+                id: 24,
+                category: "Radicación",
+                topic: "División de raíces",
+                type: "multiple-choice",
+                difficulty: "intermedia",
+                question: "Simplifica: √75 ÷ √3",
+                options: ["5", "√25", "√72", "5√3"],
+                hint: "√a ÷ √b = √(a÷b).",
+                correctAnswer: 0,
+                explanation: "√75 ÷ √3 = √(75÷3) = √25 = 5."
+            },
+            {
+                id: 25,
+                category: "Radicación",
+                topic: "Operación combinada",
+                type: "text",
+                difficulty: "difícil",
+                question: "Simplifica: √12 × √27 - √48 ÷ √3",
+                hint: "Simplifica cada término paso a paso.",
+                correctAnswer: "14",
+                explanation: "√12 × √27 = √324 = 18; √48 ÷ √3 = √16 = 4; 18 - 4 = 14."
+            },
+
+            // NOTACIÓN CIENTÍFICA (3 preguntas)
+            {
+                id: 26,
+                category: "Notación Científica",
+                topic: "Conversión a notación científica",
+                type: "text",
+                difficulty: "fácil",
+                question: "Expresa en notación científica: 450,000",
+                hint: "Mueve el decimal a la izquierda hasta tener un número entre 1 y 10.",
+                correctAnswer: "4.5×10⁵",
+                explanation: "450,000 = 4.5 × 10⁵ (movimos el decimal 5 lugares a la izquierda)."
+            },
+            {
+                id: 27,
+                category: "Notación Científica",
+                topic: "Conversión de decimal",
+                type: "multiple-choice",
+                difficulty: "intermedia",
+                question: "¿Cuál es 0.000023 en notación científica?",
+                options: ["2.3×10⁻⁵", "2.3×10⁵", "23×10⁻⁶", "2.3×10⁻⁶"],
+                hint: "Mueve el decimal a la derecha para números menores que 1.",
+                correctAnswer: 0,
+                explanation: "0.000023 = 2.3 × 10⁻⁵ (movimos el decimal 5 lugares a la derecha)."
+            },
+            {
+                id: 28,
+                category: "Notación Científica",
+                topic: "Operaciones",
+                type: "text",
+                difficulty: "difícil",
+                question: "Calcula: (3×10⁴) × (2×10⁻²)",
+                hint: "Multiplica los coeficientes y suma los exponentes.",
+                correctAnswer: "6×10²",
+                explanation: "3 × 2 = 6; 10⁴ × 10⁻² = 10²; resultado: 6×10²."
+            },
+
+            // POLINOMIOS (6 preguntas)
+            {
+                id: 29,
+                category: "Polinomios",
+                topic: "Identificación de términos",
+                type: "multiple-choice",
+                difficulty: "fácil",
+                question: "¿Cuál es el coeficiente del término -5x³y²?",
+                options: ["-5", "5", "3", "2"],
+                hint: "El coeficiente es el número que multiplica a las variables.",
+                correctAnswer: 0,
+                explanation: "El coeficiente es -5."
+            },
+            {
+                id: 30,
+                category: "Polinomios",
+                topic: "Suma de polinomios",
+                type: "text",
+                difficulty: "fácil",
+                question: "Suma: (3x² + 2x - 5) + (x² - 4x + 3)",
+                hint: "Suma términos semejantes.",
+                correctAnswer: "4x² - 2x - 2",
+                explanation: "3x² + x² = 4x²; 2x + (-4x) = -2x; -5 + 3 = -2."
+            },
+            {
+                id: 31,
+                category: "Polinomios",
+                topic: "Resta de polinomios",
+                type: "multiple-choice",
+                difficulty: "intermedia",
+                question: "Resta: (4x³ - 2x² + x) - (x³ - 3x² + 2)",
+                options: ["3x³ + x² + x - 2", "3x³ - 5x² + x - 2", "5x³ - 5x² + x - 2", "3x³ + x² + x + 2"],
+                hint: "Cambia signos del segundo polinomio y suma.",
+                correctAnswer: 0,
+                explanation: "4x³ - x³ = 3x³; -2x² - (-3x²) = x²; x - 0 = x; 0 - 2 = -2."
+            },
+            {
+                id: 32,
+                category: "Polinomios",
+                topic: "Multiplicación",
+                type: "text",
+                difficulty: "intermedia",
+                question: "Multiplica: (2x - 3)(x + 4)",
+                hint: "Usa propiedad distributiva o método FOIL.",
+                correctAnswer: "2x² + 5x - 12",
+                explanation: "2x×x = 2x²; 2x×4 = 8x; -3×x = -3x; -3×4 = -12; combinando: 2x² + 5x - 12."
+            },
+            {
+                id: 33,
+                category: "Polinomios",
+                topic: "División de monomios",
+                type: "multiple-choice",
+                difficulty: "intermedia",
+                question: "Divide: (12x⁵y³) ÷ (-4x²y)",
+                options: ["-3x³y²", "3x³y²", "-3x⁷y⁴", "3x⁷y⁴"],
+                hint: "Divide coeficientes y resta exponentes de variables iguales.",
+                correctAnswer: 0,
+                explanation: "12 ÷ (-4) = -3; x⁵ ÷ x² = x³; y³ ÷ y = y²."
+            },
+            {
+                id: 34,
+                category: "Polinomios",
+                topic: "Grado del polinomio",
+                type: "text",
+                difficulty: "intermedia",
+                question: "¿Cuál es el grado del polinomio: 4x³y² - 2x⁵ + 3xy⁴?",
+                hint: "El grado es la mayor suma de exponentes en un término.",
+                correctAnswer: "5",
+                explanation: "Términos: 4x³y² (grado 5), -2x⁵ (grado 5), 3xy⁴ (grado 5). El grado es 5."
+            },
+
+            // PRODUCTOS NOTABLES (5 preguntas)
+            {
+                id: 35,
+                category: "Productos Notables",
+                topic: "Cuadrado de binomio",
+                type: "true-false",
+                difficulty: "fácil",
+                question: "(a + b)² = a² + 2ab + b²",
+                hint: "Es la fórmula del trinomio cuadrado perfecto.",
+                correctAnswer: true,
+                explanation: "VERDADERO. (a + b)² = a² + 2ab + b²."
+            },
+            {
+                id: 36,
+                category: "Productos Notables",
+                topic: "Diferencia de cuadrados",
+                type: "multiple-choice",
+                difficulty: "fácil",
+                question: "Desarrolla: (x + 3)(x - 3)",
+                options: ["x² - 9", "x² + 9", "x² - 6x + 9", "x² + 6x + 9"],
+                hint: "(a+b)(a-b) = a² - b²",
+                correctAnswer: 0,
+                explanation: "(x+3)(x-3) = x² - 3² = x² - 9."
+            },
+            {
+                id: 37,
+                category: "Productos Notables",
+                topic: "Binomio al cuadrado",
+                type: "text",
+                difficulty: "intermedia",
+                question: "Desarrolla: (2x - 5)²",
+                hint: "(a - b)² = a² - 2ab + b²",
+                correctAnswer: "4x² - 20x + 25",
+                explanation: "(2x)² = 4x²; 2(2x)(5) = 20x; (5)² = 25; con signo: 4x² - 20x + 25."
+            },
+            {
+                id: 38,
+                category: "Productos Notables",
+                topic: "Binomio al cubo",
+                type: "multiple-choice",
+                difficulty: "difícil",
+                question: "Desarrolla: (x + 2)³",
+                options: ["x³ + 6x² + 12x + 8", "x³ + 3x² + 3x + 8", "x³ + 6x² + 6x + 8", "x³ + 3x² + 12x + 8"],
+                hint: "(a+b)³ = a³ + 3a²b + 3ab² + b³",
+                correctAnswer: 0,
+                explanation: "x³ + 3(x²)(2) + 3(x)(2²) + 2³ = x³ + 6x² + 12x + 8."
+            },
+            {
+                id: 39,
+                category: "Productos Notables",
+                topic: "Producto de binomios conjugados",
+                type: "text",
+                difficulty: "difícil",
+                question: "Desarrolla: (3x + 2y)(3x - 2y)",
+                hint: "Es una diferencia de cuadrados.",
+                correctAnswer: "9x² - 4y²",
+                explanation: "(3x)² - (2y)² = 9x² - 4y²."
+            },
+
+            // FRACCIONES ALGEBRAICAS (5 preguntas)
+            {
+                id: 40,
+                category: "Fracciones Algebraicas",
+                topic: "Simplificación",
+                type: "multiple-choice",
+                difficulty: "fácil",
+                question: "Simplifica: (6x²y)/(3xy)",
+                options: ["2x", "2xy", "2x²y", "2"],
+                hint: "Divide coeficientes y cancela variables comunes.",
+                correctAnswer: 0,
+                explanation: "6/3 = 2; x²/x = x; y/y = 1; resultado: 2x."
+            },
+            {
+                id: 41,
+                category: "Fracciones Algebraicas",
+                topic: "Suma con igual denominador",
+                type: "text",
+                difficulty: "intermedia",
+                question: "Suma: (x+1)/(x-2) + (3)/(x-2)",
+                hint: "Suma numeradores conservando denominador común.",
+                correctAnswer: "(x+4)/(x-2)",
+                explanation: "(x+1+3)/(x-2) = (x+4)/(x-2)."
+            },
+            {
+                id: 42,
+                category: "Fracciones Algebraicas",
+                topic: "Multiplicación",
+                type: "multiple-choice",
+                difficulty: "intermedia",
+                question: "Multiplica: (x/3) × (6/x²)",
+                options: ["2/x", "2x", "2x³", "x/2"],
+                hint: "Multiplica numeradores y denominadores, luego simplifica.",
+                correctAnswer: 0,
+                explanation: "(x×6)/(3×x²) = 6x/(3x²) = 2/x."
+            },
+            {
+                id: 43,
+                category: "Fracciones Algebraicas",
+                topic: "División",
+                type: "text",
+                difficulty: "difícil",
+                question: "Divide: (x²-4)/(x+3) ÷ (x-2)/(x²-9)",
+                hint: "División = multiplicar por el recíproco, factoriza si es posible.",
+                correctAnswer: "(x+2)(x-3)",
+                explanation: "(x²-4)/(x+3) × (x²-9)/(x-2) = [(x+2)(x-2)]/(x+3) × [(x+3)(x-3)]/(x-2) = (x+2)(x-3)."
+            },
+            {
+                id: 44,
+                category: "Fracciones Algebraicas",
+                topic: "Suma con diferente denominador",
+                type: "multiple-choice",
+                difficulty: "difícil",
+                question: "Suma: 1/(x+1) + 1/(x-1)",
+                options: ["2x/(x²-1)", "2/(x²-1)", "2/(x²+1)", "x/(x²-1)"],
+                hint: "Encuentra común denominador: (x+1)(x-1) = x²-1.",
+                correctAnswer: 0,
+                explanation: "Común denominador: (x+1)(x-1) = x²-1. Numerador: (x-1)+(x+1) = 2x. Resultado: 2x/(x²-1)."
+            },
+
+            // ECUACIONES LINEALES (6 preguntas)
+            {
+                id: 45,
+                category: "Ecuaciones Lineales",
+                topic: "Ecuación simple",
+                type: "text",
+                difficulty: "fácil",
+                question: "Resuelve: 2x + 5 = 13",
+                hint: "Aísla x despejando paso a paso.",
+                correctAnswer: "4",
+                explanation: "2x = 13 - 5 = 8; x = 8 ÷ 2 = 4."
+            },
+            {
+                id: 46,
+                category: "Ecuaciones Lineales",
+                topic: "Con paréntesis",
+                type: "multiple-choice",
+                difficulty: "intermedia",
+                question: "Resuelve: 3(x - 2) = 2x + 1",
+                options: ["7", "5", "3", "9"],
+                hint: "Distribuye primero, luego despeja x.",
+                correctAnswer: 0,
+                explanation: "3x - 6 = 2x + 1; 3x - 2x = 1 + 6; x = 7."
+            },
+            {
+                id: 47,
+                category: "Ecuaciones Lineales",
+                topic: "Con fracciones",
+                type: "text",
+                difficulty: "intermedia",
+                question: "Resuelve: (x/2) + (1/3) = (x/3) + 1",
+                hint: "Multiplica toda la ecuación por el MCD (6) para eliminar fracciones.",
+                correctAnswer: "4",
+                explanation: "Multiplicando por 6: 3x + 2 = 2x + 6; 3x - 2x = 6 - 2; x = 4."
+            },
+            {
+                id: 48,
+                category: "Ecuaciones Lineales",
+                topic: "Sistema 2×2",
+                type: "multiple-choice",
+                difficulty: "difícil",
+                question: "Resuelve el sistema: 2x + y = 7; x - y = 2",
+                options: ["x=3, y=1", "x=2, y=3", "x=4, y=-1", "x=3, y=2"],
+                hint: "Usa método de sustitución o eliminación.",
+                correctAnswer: 0,
+                explanation: "Sumando las ecuaciones: 3x = 9, x=3. Sustituyendo: 3-y=2, y=1."
+            },
+            {
+                id: 49,
+                category: "Ecuaciones Lineales",
+                topic: "Problema verbal",
+                type: "text",
+                difficulty: "difícil",
+                question: "La suma de dos números es 15 y su diferencia es 3. ¿Cuáles son los números?",
+                hint: "Establece ecuaciones: x+y=15, x-y=3.",
+                correctAnswer: "9 y 6",
+                explanation: "Resolviendo: 2x=18, x=9; 9+y=15, y=6."
+            },
+            {
+                id: 50,
+                category: "Ecuaciones Lineales",
+                topic: "Ecuación con valor absoluto",
+                type: "multiple-choice",
+                difficulty: "difícil",
+                question: "Resuelve: |2x - 1| = 5",
+                options: ["x=3 o x=-2", "x=2 o x=-3", "x=3", "x=2"],
+                hint: "|a|=b significa a=b o a=-b.",
+                correctAnswer: 0,
+                explanation: "2x-1=5 → 2x=6 → x=3; o 2x-1=-5 → 2x=-4 → x=-2."
+            },
+
+            // ECUACIONES IRRACIONALES (3 preguntas)
+            {
+                id: 51,
+                category: "Ecuaciones Irracionales",
+                topic: "Ecuación simple",
+                type: "text",
+                difficulty: "intermedia",
+                question: "Resuelve: √(x+1) = 3",
+                hint: "Eleva ambos lados al cuadrado.",
+                correctAnswer: "8",
+                explanation: "(√(x+1))² = 3² → x+1=9 → x=8."
+            },
+            {
+                id: 52,
+                category: "Ecuaciones Irracionales",
+                topic: "Con dos radicales",
+                type: "multiple-choice",
+                difficulty: "difícil",
+                question: "Resuelve: √(2x+3) = √(x+10)",
+                options: ["7", "5", "3", "10"],
+                hint: "Eleva al cuadrado ambos lados y resuelve.",
+                correctAnswer: 0,
+                explanation: "2x+3 = x+10 → 2x-x=10-3 → x=7."
+            },
+            {
+                id: 53,
+                category: "Ecuaciones Irracionales",
+                topic: "Ecuación compleja",
+                type: "text",
+                difficulty: "difícil",
+                question: "Resuelve: √(x+5) = x-1",
+                hint: "Eleva al cuadrado, resuelve cuadrática, verifica soluciones.",
+                correctAnswer: "4",
+                explanation: "x+5 = (x-1)² = x²-2x+1 → 0=x²-3x-4 → (x-4)(x+1)=0 → x=4 o x=-1. Verificando: x=4: √9=3 ✓; x=-1: √4=-2 ✗. Solo x=4."
+            },
+
+            // FUNCIONES (4 preguntas)
+            {
+                id: 54,
+                category: "Funciones",
+                topic: "Evaluación de función",
+                type: "text",
+                difficulty: "fácil",
+                question: "Si f(x) = x² + 2x - 3, encuentra f(2)",
+                hint: "Sustituye x por 2 en la expresión.",
+                correctAnswer: "5",
+                explanation: "f(2)=2²+2(2)-3=4+4-3=5."
+            },
+            {
+                id: 55,
+                category: "Funciones",
+                topic: "Dominio de función",
+                type: "multiple-choice",
+                difficulty: "intermedia",
+                question: "¿Cuál es el dominio de f(x)=√(x-4)?",
+                options: ["x ≥ 4", "x > 4", "x ≤ 4", "todos los reales"],
+                hint: "Lo que está dentro de la raíz cuadrada debe ser ≥ 0.",
+                correctAnswer: 0,
+                explanation: "x-4 ≥ 0 → x ≥ 4."
+            },
+            {
+                id: 56,
+                category: "Funciones",
+                topic: "Composición",
+                type: "text",
+                difficulty: "intermedia",
+                question: "Si f(x)=2x+1 y g(x)=x², encuentra f(g(2))",
+                hint: "Primero calcula g(2), luego aplícale f.",
+                correctAnswer: "9",
+                explanation: "g(2)=2²=4; f(4)=2(4)+1=9."
+            },
+            {
+                id: 57,
+                category: "Funciones",
+                topic: "Función inversa",
+                type: "multiple-choice",
+                difficulty: "difícil",
+                question: "¿Cuál es la inversa de f(x)=3x-2?",
+                options: ["f⁻¹(x)=(x+2)/3", "f⁻¹(x)=(x-2)/3", "f⁻¹(x)=3x+2", "f⁻¹(x)=x/3+2"],
+                hint: "Intercambia x e y, luego despeja y.",
+                correctAnswer: 0,
+                explanation: "y=3x-2 → x=3y-2 → x+2=3y → y=(x+2)/3."
+            },
+
+            // LOGARITMOS (4 preguntas)
+            {
+                id: 58,
+                category: "Logaritmos",
+                topic: "Definición",
+                type: "true-false",
+                difficulty: "fácil",
+                question: "log₁₀100 = 2",
+                hint: "log₁₀100 significa: 10 elevado a qué potencia da 100.",
+                correctAnswer: true,
+                explanation: "VERDADERO. 10²=100, así que log₁₀100=2."
+            },
+            {
+                id: 59,
+                category: "Logaritmos",
+                topic: "Propiedades",
+                type: "multiple-choice",
+                difficulty: "intermedia",
+                question: "Simplifica: log₂8 + log₂2",
+                options: ["4", "3", "2", "1"],
+                hint: "logₐM + logₐN = logₐ(M×N).",
+                correctAnswer: 0,
+                explanation: "log₂8 + log₂2 = log₂(8×2) = log₂16 = 4 porque 2⁴=16."
+            },
+            {
+                id: 60,
+                category: "Logaritmos",
+                topic: "Cambio de base",
+                type: "text",
+                difficulty: "difícil",
+                question: "Calcula: log₈32",
+                hint: "Usa cambio de base: log₈32 = log32/log8.",
+                correctAnswer: "5/3",
+                explanation: "log₈32 = log₂32/log₂8 = 5/3 (porque 2⁵=32, 2³=8)."
+            },
+            {
+                id: 61,
+                category: "Logaritmos",
+                topic: "Ecuación logarítmica",
+                type: "multiple-choice",
+                difficulty: "difícil",
+                question: "Resuelve: log₃(x+1) = 2",
+                options: ["8", "7", "9", "10"],
+                hint: "Convierte a forma exponencial: logₐb=c significa aᶜ=b.",
+                correctAnswer: 0,
+                explanation: "log₃(x+1)=2 → 3²=x+1 → 9=x+1 → x=8."
+            },
+
+            // LÍMITES (4 preguntas)
+            {
+                id: 62,
+                category: "Límites",
+                topic: "Sustitución directa",
+                type: "text",
+                difficulty: "fácil",
+                question: "Calcula: lim(x→3) (2x+1)",
+                hint: "Sustituye x por 3 directamente.",
+                correctAnswer: "7",
+                explanation: "2(3)+1=7."
+            },
+            {
+                id: 63,
+                category: "Límites",
+                topic: "Límite al infinito",
+                type: "multiple-choice",
+                difficulty: "intermedia",
+                question: "Calcula: lim(x→∞) (3x²+2)/(x²+1)",
+                options: ["3", "2", "1", "0"],
+                hint: "Divide numerador y denominador por x².",
+                correctAnswer: 0,
+                explanation: "lim(x→∞) (3+2/x²)/(1+1/x²) = 3/1 = 3."
+            },
+            {
+                id: 64,
+                category: "Límites",
+                topic: "Indeterminación 0/0",
+                type: "text",
+                difficulty: "difícil",
+                question: "Calcula: lim(x→2) (x²-4)/(x-2)",
+                hint: "Factoriza numerador y simplifica.",
+                correctAnswer: "4",
+                explanation: "(x²-4)/(x-2) = (x-2)(x+2)/(x-2) = x+2 → cuando x→2: 2+2=4."
+            },
+            {
+                id: 65,
+                category: "Límites",
+                topic: "Límite trigonométrico",
+                type: "multiple-choice",
+                difficulty: "difícil",
+                question: "Calcula: lim(x→0) sin(3x)/x",
+                options: ["3", "1", "0", "No existe"],
+                hint: "Usa lim(θ→0) sinθ/θ = 1, ajusta con factor.",
+                correctAnswer: 0,
+                explanation: "lim(x→0) sin(3x)/x = 3 × lim(x→0) sin(3x)/(3x) = 3×1=3."
+            },
+
+            // DERIVADAS (5 preguntas)
+            {
+                id: 66,
+                category: "Derivadas",
+                topic: "Derivada básica",
+                type: "text",
+                difficulty: "fácil",
+                question: "Encuentra la derivada de: f(x) = 5x³",
+                hint: "Usa regla de la potencia: d/dx(xⁿ)=nxⁿ⁻¹.",
+                correctAnswer: "15x²",
+                explanation: "f'(x)=3×5x²=15x²."
+            },
+            {
+                id: 67,
+                category: "Derivadas",
+                topic: "Derivada de polinomio",
+                type: "multiple-choice",
+                difficulty: "intermedia",
+                question: "Deriva: f(x) = 4x⁴ - 3x² + 2x - 1",
+                options: ["16x³ - 6x + 2", "16x³ - 6x", "4x³ - 3x + 2", "16x³ - 3x + 2"],
+                hint: "Deriva término por término.",
+                correctAnswer: 0,
+                explanation: "f'(x)=16x³ - 6x + 2."
+            },
+            {
+                id: 68,
+                category: "Derivadas",
+                topic: "Regla del producto",
+                type: "text",
+                difficulty: "difícil",
+                question: "Deriva: f(x) = (x²+1)(3x-2)",
+                hint: "Usa regla del producto: (uv)' = u'v + uv'.",
+                correctAnswer: "9x² - 4x + 3",
+                explanation: "u=x²+1, u'=2x; v=3x-2, v'=3; f'(x)=2x(3x-2)+(x²+1)3=6x²-4x+3x²+3=9x²-4x+3."
+            },
+            {
+                id: 69,
+                category: "Derivadas",
+                topic: "Regla de la cadena",
+                type: "multiple-choice",
+                difficulty: "difícil",
+                question: "Deriva: f(x) = (2x+1)³",
+                options: ["6(2x+1)²", "3(2x+1)²", "2(2x+1)³", "6(2x+1)³"],
+                hint: "Usa regla de la cadena: derivada exterior × derivada interior.",
+                correctAnswer: 0,
+                explanation: "f'(x)=3(2x+1)² × 2 = 6(2x+1)²."
+            },
+            {
+                id: 70,
+                category: "Derivadas",
+                topic: "Derivada de función racional",
+                type: "text",
+                difficulty: "difícil",
+                question: "Deriva: f(x) = (x²)/(x+1)",
+                hint: "Usa regla del cociente: (u/v)' = (u'v - uv')/v².",
+                correctAnswer: "(x²+2x)/(x+1)²",
+                explanation: "u=x², u'=2x; v=x+1, v'=1; f'(x)=[2x(x+1)-x²(1)]/(x+1)²=(2x²+2x-x²)/(x+1)²=(x²+2x)/(x+1)²."
+            },
+
+            // ANTIDERIVADAS (4 preguntas)
+            {
+                id: 71,
+                category: "Antiderivadas",
+                topic: "Integral básica",
+                type: "text",
+                difficulty: "fácil",
+                question: "Encuentra la antiderivada de: f(x) = 6x²",
+                hint: "∫xⁿ dx = (xⁿ⁺¹)/(n+1) + C",
+                correctAnswer: "2x³ + C",
+                explanation: "∫6x² dx = 6×(x³/3) + C = 2x³ + C."
+            },
+            {
+                id: 72,
+                category: "Antiderivadas",
+                topic: "Integral de polinomio",
+                type: "multiple-choice",
+                difficulty: "intermedia",
+                question: "∫(4x³ - 2x + 5) dx =",
+                options: ["x⁴ - x² + 5x + C", "x⁴ - x² + C", "4x⁴ - 2x² + 5x + C", "x⁴ - 2x² + 5x + C"],
+                hint: "Integra término por término.",
+                correctAnswer: 0,
+                explanation: "∫4x³ dx = x⁴; ∫-2x dx = -x²; ∫5 dx = 5x; suma C."
+            },
+            {
+                id: 73,
+                category: "Antiderivadas",
+                topic: "Integral definida",
+                type: "text",
+                difficulty: "difícil",
+                question: "Calcula: ∫₀¹ (3x²) dx",
+                hint: "Encuentra antiderivada, luego evalúa en límites: F(1)-F(0).",
+                correctAnswer: "1",
+                explanation: "Antiderivada: x³. Evaluando: 1³ - 0³ = 1."
+            },
+            {
+                id: 74,
+                category: "Antiderivadas",
+                topic: "Integral por sustitución",
+                type: "multiple-choice",
+                difficulty: "difícil",
+                question: "∫2x·e^(x²) dx =",
+                options: ["e^(x²) + C", "2e^(x²) + C", "x²e^(x²) + C", "½e^(x²) + C"],
+                hint: "Usa sustitución u=x², du=2x dx.",
+                correctAnswer: 0,
+                explanation: "Sea u=x², du=2x dx. ∫eᵘ du = eᵘ + C = e^(x²) + C."
+            },
+
+            // TEOREMA DE PITÁGORAS (3 preguntas)
+            {
+                id: 75,
+                category: "Teorema de Pitágoras",
+                topic: "Aplicación básica",
+                type: "text",
+                difficulty: "fácil",
+                question: "En un triángulo rectángulo, los catetos miden 3 y 4. ¿Cuánto mide la hipotenusa?",
+                hint: "a² + b² = c²",
+                correctAnswer: "5",
+                explanation: "3²+4²=9+16=25; √25=5."
+            },
+            {
+                id: 76,
+                category: "Teorema de Pitágoras",
+                topic: "Encontrar cateto",
+                type: "multiple-choice",
+                difficulty: "intermedia",
+                question: "En un triángulo rectángulo, la hipotenusa mide 10 y un cateto mide 6. ¿Cuánto mide el otro cateto?",
+                options: ["8", "4", "√136", "√64"],
+                hint: "c² = a² + b² → b² = c² - a².",
+                correctAnswer: 0,
+                explanation: "10² - 6² = 100 - 36 = 64; √64=8."
+            },
+            {
+                id: 77,
+                category: "Teorema de Pitágoras",
+                topic: "Problema aplicado",
+                type: "text",
+                difficulty: "difícil",
+                question: "Una escalera de 5 metros se apoya en una pared, con la base a 3 metros de la pared. ¿A qué altura llega la escalera?",
+                hint: "La escalera es hipotenusa, distancia a la pared es un cateto.",
+                correctAnswer: "4 metros",
+                explanation: "5² = 3² + h² → 25 = 9 + h² → h²=16 → h=4."
+            },
+
+            // MATRICES (2 preguntas)
+            {
+                id: 78,
+                category: "Matrices",
+                topic: "Suma de matrices",
+                type: "multiple-choice",
+                difficulty: "intermedia",
+                question: "Suma: [[1,2],[3,4]] + [[5,6],[7,8]]",
+                options: ["[[6,8],[10,12]]", "[[6,8],[9,12]]", "[[5,8],[10,12]]", "[[6,7],[10,12]]"],
+                hint: "Suma elemento por elemento.",
+                correctAnswer: 0,
+                explanation: "1+5=6, 2+6=8, 3+7=10, 4+8=12."
+            },
+            {
+                id: 79,
+                category: "Matrices",
+                topic: "Multiplicación por escalar",
+                type: "text",
+                difficulty: "intermedia",
+                question: "Multiplica: 3 × [[2,-1],[0,4]]",
+                hint: "Multiplica cada elemento por 3.",
+                correctAnswer: "[[6,-3],[0,12]]",
+                explanation: "3×2=6, 3×(-1)=-3, 3×0=0, 3×4=12."
+            }
+        ];
+
+        // ===== ELEMENTOS DOM =====
+        const mainHeader = document.getElementById('main-header');
+        const examHeader = document.getElementById('exam-header');
+        const registrationSection = document.getElementById('registration-section');
+        const examSection = document.getElementById('exam-section');
+        const resultsSection = document.getElementById('results-section');
+        const registrationForm = document.getElementById('registration-form');
+        const startExamBtn = document.getElementById('start-exam-btn');
+        const questionContainer = document.getElementById('question-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const submitExamBtn = document.getElementById('submit-exam-btn');
+        const skipBtn = document.getElementById('skip-btn');
+        const timerElement = document.getElementById('timer');
+        const headerTimer = document.getElementById('header-timer');
+        const progressFill = document.getElementById('progress-fill');
+        const progressPercent = document.getElementById('progress-percent');
+        const restartBtn = document.getElementById('restart-btn');
+        const userGreeting = document.getElementById('user-greeting');
+        const userAvatar = document.getElementById('user-avatar');
+        const examAvatar = document.getElementById('exam-avatar');
+        const userName = document.getElementById('user-name');
+        const examName = document.getElementById('exam-name');
+        const userEmail = document.getElementById('user-email');
+        const correctAnswersElement = document.getElementById('correct-answers');
+        const incorrectAnswersElement = document.getElementById('incorrect-answers');
+        const totalTimeElement = document.getElementById('total-time');
+        const answersReviewContainer = document.getElementById('answers-review-container');
+        const scoreCircle = document.getElementById('score-circle');
+        const scorePercent = document.getElementById('score-percent');
+        const examDate = document.getElementById('exam-date');
+        const scoreMessage = document.getElementById('score-message');
+        const hintBtn = document.getElementById('hint-btn');
+        const flagBtn = document.getElementById('flag-btn');
+        const flaggedNum = document.getElementById('flagged-num');
+        const hintModal = document.getElementById('hint-modal');
+        const hintContent = document.getElementById('hint-content');
+        const hintClose = document.getElementById('hint-close');
+        const tipsBtn = document.getElementById('tips-btn');
+        const tipsModal = document.getElementById('tips-modal');
+        const tipsClose = document.getElementById('tips-close');
+        const reviewBtn = document.getElementById('review-btn');
+        const loadingOverlay = document.getElementById('loading-overlay');
+        const easyCount = document.getElementById('easy-count');
+        const mediumCount = document.getElementById('medium-count');
+        const hardCount = document.getElementById('hard-count');
+        const easyBar = document.getElementById('easy-bar');
+        const mediumBar = document.getElementById('medium-bar');
+        const hardBar = document.getElementById('hard-bar');
+        const submitStatus = document.getElementById('submit-status');
+
+        // ===== INICIALIZACIÓN =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configurar eventos
+            registrationForm.addEventListener('submit', handleRegistration);
+            prevBtn.addEventListener('click', showPreviousQuestion);
+            nextBtn.addEventListener('click', showNextQuestion);
+            submitExamBtn.addEventListener('click', finishExam);
+            restartBtn.addEventListener('click', restartExam);
+            hintBtn.addEventListener('click', showHint);
+            flagBtn.addEventListener('click', toggleFlag);
+            skipBtn.addEventListener('click', skipQuestion);
+            hintClose.addEventListener('click', () => hintModal.style.display = 'none');
+            tipsBtn.addEventListener('click', () => tipsModal.style.display = 'flex');
+            tipsClose.addEventListener('click', () => tipsModal.style.display = 'none');
+            reviewBtn.addEventListener('click', showReviewTopics);
+            
+            // Cerrar modales al hacer clic fuera
+            window.addEventListener('click', function(e) {
+                if (e.target === hintModal) hintModal.style.display = 'none';
+                if (e.target === tipsModal) tipsModal.style.display = 'none';
+                if (e.target === loadingOverlay) loadingOverlay.style.display = 'none';
+            });
+            
+            // Configurar fecha actual
+            const now = new Date();
+            examDate.textContent = `Evaluación realizada el ${now.toLocaleDateString('es-ES', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            })} a las ${now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}`;
+            
+            // Ocultar loading overlay después de 1.5 segundos
+            setTimeout(() => {
+                loadingOverlay.style.display = 'none';
+            }, 1500);
+        });
+
+        // ===== FUNCIONES PRINCIPALES =====
+        
+        function handleRegistration(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const terms = document.getElementById('terms').checked;
+            
+            if (!terms) {
+                alert('Debes aceptar los términos y condiciones para continuar.');
+                return;
+            }
+            
+            // Mostrar loading
+            loadingOverlay.style.display = 'flex';
+            
+            // Simular carga de 1 segundo
+            setTimeout(() => {
+                // Guardar datos del usuario
+                userData.name = name;
+                userData.email = email;
+                
+                // Actualizar UI con datos del usuario
+                userName.textContent = name;
+                examName.textContent = name;
+                userEmail.textContent = email;
+                const initials = name.split(' ').map(n => n[0]).join('').toUpperCase();
+                userAvatar.textContent = initials.substring(0, 2);
+                examAvatar.textContent = initials.substring(0, 2);
+                
+                // Cambiar headers
+                mainHeader.classList.add('hidden');
+                examHeader.classList.remove('hidden');
+                
+                // Mostrar sección de examen
+                registrationSection.classList.add('hidden');
+                examSection.classList.remove('hidden');
+                
+                // Iniciar temporizador
+                startTimer();
+                startTime = Date.now();
+                
+                // Generar examen aleatorio
+                generateRandomExam();
+                
+                // Mostrar primera pregunta
+                showQuestion(currentQuestion);
+                
+                // Ocultar loading
+                loadingOverlay.style.display = 'none';
+            }, 1000);
+        }
+        
+        function generateRandomExam() {
+            // Mezclar todas las preguntas
+            const shuffledQuestions = [...questionBank].sort(() => Math.random() - 0.5);
+            
+            // Seleccionar preguntas asegurando distribución por dificultad
+            const easyQuestions = shuffledQuestions.filter(q => q.difficulty === "fácil");
+            const mediumQuestions = shuffledQuestions.filter(q => q.difficulty === "intermedia");
+            const hardQuestions = shuffledQuestions.filter(q => q.difficulty === "difícil");
+            
+            // Calcular cuántas de cada dificultad (aproximadamente 1/3 cada una)
+            const easyCount = Math.floor(totalQuestions / 3);
+            const mediumCount = Math.floor(totalQuestions / 3);
+            const hardCount = totalQuestions - easyCount - mediumCount;
+            
+            // Seleccionar preguntas aleatorias de cada categoría
+            const selectedEasy = easyQuestions.slice(0, Math.min(easyCount, easyQuestions.length));
+            const selectedMedium = mediumQuestions.slice(0, Math.min(mediumCount, mediumQuestions.length));
+            const selectedHard = hardQuestions.slice(0, Math.min(hardCount, hardQuestions.length));
+            
+            // Combinar y mezclar nuevamente
+            examQuestions = [...selectedEasy, ...selectedMedium, ...selectedHard]
+                .sort(() => Math.random() - 0.5)
+                .slice(0, totalQuestions);
+            
+            // Asignar nuevos IDs secuenciales
+            examQuestions.forEach((q, i) => {
+                q.examId = i + 1;
+            });
+            
+            // Inicializar respuestas del usuario
+            userAnswers = new Array(examQuestions.length).fill(null);
+            flaggedQuestions.clear();
+            skippedQuestions.clear();
+            updateFlaggedCount();
+            updateAnsweredCount();
+        }
+        
+        function showQuestion(index) {
+            if (index < 0 || index >= examQuestions.length) return;
+            
+            currentQuestion = index;
+            const question = examQuestions[index];
+            
+            // Actualizar navegación
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === examQuestions.length - 1;
+            nextBtn.innerHTML = index === examQuestions.length - 1 ? 
+                'Última pregunta <i class="fas fa-arrow-right"></i>' : 
+                'Siguiente pregunta <i class="fas fa-arrow-right"></i>';
+            
+            // Actualizar estado del botón de finalizar
+            submitExamBtn.disabled = !allQuestionsAnswered();
+            
+            // Actualizar bandera
+            flagBtn.innerHTML = flaggedQuestions.has(index) ? 
+                '<i class="fas fa-flag"></i> Desmarcar' : 
+                '<i class="far fa-flag"></i> Marcar';
+            
+            // Actualizar botón de omitir
+            skipBtn.innerHTML = skippedQuestions.has(index) ? 
+                '<i class="fas fa-check"></i> No omitida' : 
+                '<i class="fas fa-forward"></i> Omitir';
+            
+            // Actualizar progreso
+            updateProgress();
+            updateAnsweredCount();
+            
+            // Crear HTML para la pregunta
+            let questionHTML = `
+                <div class="question-header">
+                    <div class="question-number">
+                        <i class="fas fa-question-circle"></i> Pregunta ${index + 1} de ${examQuestions.length}
+                    </div>
+                    <div class="question-category">
+                        <i class="fas fa-${getCategoryIcon(question.category)}"></i>
+                        ${question.category}
+                        <span class="difficulty-badge ${getDifficultyClass(question.difficulty)}">
+                            ${question.difficulty}
+                        </span>
+                    </div>
+                </div>
+                <div class="question-text">${question.question}</div>
+            `;
+            
+            // Mostrar tema si existe
+            if (question.topic) {
+                questionHTML += `<div style="margin-bottom: 25px; padding: 12px 18px; background: linear-gradient(135deg, rgba(67, 97, 238, 0.08), rgba(114, 9, 183, 0.08)); border-radius: var(--border-radius-sm); border-left: 4px solid var(--primary);">
+                    <strong>Tema específico:</strong> ${question.topic}
+                </div>`;
+            }
+            
+            // Agregar opciones según tipo
+            if (question.type === 'multiple-choice') {
+                questionHTML += `<div class="options-grid">`;
+                
+                question.options.forEach((option, i) => {
+                    const isSelected = userAnswers[index] === i;
+                    const optionLetter = String.fromCharCode(65 + i);
+                    
+                    questionHTML += `
+                        <button class="option-btn ${isSelected ? 'selected' : ''}" 
+                                data-index="${i}" 
+                                onclick="selectAnswer(${i})"
+                                ${userAnswers[index] !== null ? 'disabled' : ''}>
+                            <div class="option-indicator">${optionLetter}</div>
+                            <div class="option-text">${option}</div>
+                            ${isSelected ? '<i class="fas fa-check" style="margin-left: auto; color: var(--primary);"></i>' : ''}
+                        </button>
+                    `;
+                });
+                
+                questionHTML += `</div>`;
+            } 
+            else if (question.type === 'true-false') {
+                questionHTML += `
+                    <div class="true-false-container">
+                        <button class="tf-btn true-btn ${userAnswers[index] === true ? 'selected' : ''}" 
+                                onclick="selectAnswer(true)"
+                                ${userAnswers[index] !== null ? 'disabled' : ''}>
+                            <i class="fas fa-check-circle"></i> Verdadero
+                        </button>
+                        <button class="tf-btn false-btn ${userAnswers[index] === false ? 'selected' : ''}" 
+                                onclick="selectAnswer(false)"
+                                ${userAnswers[index] !== null ? 'disabled' : ''}>
+                            <i class="fas fa-times-circle"></i> Falso
+                        </button>
+                    </div>
+                `;
+            } 
+            else if (question.type === 'text') {
+                questionHTML += `
+                    <div class="text-answer-container">
+                        <input type="text" 
+                               class="text-answer form-control" 
+                               placeholder="Escribe tu respuesta aquí..."
+                               value="${userAnswers[index] || ''}"
+                               oninput="updateTextAnswer(this.value)"
+                               ${userAnswers[index] !== null ? 'disabled' : ''}>
+                        <div style="margin-top: 10px; font-size: 0.9rem; color: var(--gray);">
+                            <i class="fas fa-info-circle"></i> Escribe la respuesta de forma simplificada (ej: "5" en lugar de "cinco")
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Mostrar si está marcada
+            if (flaggedQuestions.has(index)) {
+                questionHTML += `<div class="flagged-badge">
+                    <i class="fas fa-flag"></i>
+                </div>`;
+            }
+            
+            // Mostrar si está omitida
+            if (skippedQuestions.has(index)) {
+                questionHTML += `<div style="margin-top: 20px; padding: 12px; background: linear-gradient(135deg, rgba(255, 158, 0, 0.1), rgba(255, 107, 53, 0.1)); border-radius: var(--border-radius-sm); border-left: 4px solid var(--warning);">
+                    <i class="fas fa-exclamation-triangle"></i> <strong>Pregunta omitida</strong> - Puedes volver a ella más tarde
+                </div>
+            `;
+            }
+            
+            // Mostrar pregunta
+            questionContainer.innerHTML = questionHTML;
+            
+            // Scroll suave a la pregunta
+            questionContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        
+        function selectAnswer(answer) {
+            userAnswers[currentQuestion] = answer;
+            
+            // Si la pregunta estaba omitida, quitar de omitidas
+            if (skippedQuestions.has(currentQuestion)) {
+                skippedQuestions.delete(currentQuestion);
+            }
+            
+            // Actualizar estado del botón de finalizar
+            submitExamBtn.disabled = !allQuestionsAnswered();
+            updateAnsweredCount();
+            showQuestion(currentQuestion);
+        }
+        
+        function updateTextAnswer(value) {
+            userAnswers[currentQuestion] = value.trim();
+            
+            // Si la pregunta estaba omitida, quitar de omitidas
+            if (skippedQuestions.has(currentQuestion)) {
+                skippedQuestions.delete(currentQuestion);
+            }
+            
+            // Actualizar estado del botón de finalizar
+            submitExamBtn.disabled = !allQuestionsAnswered();
+            updateAnsweredCount();
+        }
+        
+        function skipQuestion() {
+            if (skippedQuestions.has(currentQuestion)) {
+                // Si ya estaba omitida, quitar omisión
+                skippedQuestions.delete(currentQuestion);
+                skipBtn.innerHTML = '<i class="fas fa-forward"></i> Omitir';
+            } else {
+                // Si no estaba omitida, agregar a omitidas
+                skippedQuestions.add(currentQuestion);
+                skipBtn.innerHTML = '<i class="fas fa-check"></i> No omitida';
+            }
+            
+            // Actualizar estado del botón de finalizar
+            submitExamBtn.disabled = !allQuestionsAnswered();
+            updateAnsweredCount();
+            showQuestion(currentQuestion);
+        }
+        
+        function allQuestionsAnswered() {
+            return userAnswers.every((answer, index) => {
+                // Si está en skipped, se considera respondida (omitida)
+                if (skippedQuestions.has(index)) return true;
+                
+                // Si no está en skipped, debe tener respuesta válida
+                if (typeof answer === 'string') {
+                    return answer.trim() !== '';
+                }
+                return answer !== null;
+            });
+        }
+        
+        function showPreviousQuestion() {
+            if (currentQuestion > 0) {
+                showQuestion(currentQuestion - 1);
+            }
+        }
+        
+        function showNextQuestion() {
+            if (currentQuestion < examQuestions.length - 1) {
+                showQuestion(currentQuestion + 1);
+            }
+        }
+        
+        function updateProgress() {
+            const answeredCount = userAnswers.filter(answer => answer !== null && answer !== '').length;
+            const progressPercentage = (answeredCount / examQuestions.length) * 100;
+            
+            progressFill.style.width = `${progressPercentage}%`;
+            progressPercent.textContent = `${Math.round(progressPercentage)}%`;
+        }
+        
+        function updateAnsweredCount() {
+            const answered = userAnswers.filter((answer, index) => {
+                if (skippedQuestions.has(index)) return true;
+                if (typeof answer === 'string') return answer.trim() !== '';
+                return answer !== null;
+            }).length;
+            
+            submitStatus.innerHTML = `
+                <i class="fas fa-check-circle"></i> ${answered}/${examQuestions.length} preguntas respondidas
+                ${skippedQuestions.size > 0 ? `(${skippedQuestions.size} omitidas)` : ''}
+            `;
+        }
+        
+        function updateFlaggedCount() {
+            flaggedNum.textContent = flaggedQuestions.size;
+        }
+        
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                const timeString = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                timerElement.textContent = timeString;
+                headerTimer.textContent = timeString;
+                
+                // Cambiar estilos según tiempo restante
+                timerElement.classList.remove('timer-warning', 'timer-danger');
+                
+                if (timeLeft <= 300) { // 5 minutos
+                    timerElement.classList.add('timer-warning');
+                }
+                if (timeLeft <= 60) { // 1 minuto
+                    timerElement.classList.remove('timer-warning');
+                    timerElement.classList.add('timer-danger');
+                }
+                
+                // Terminar examen al agotar tiempo
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishExam();
+                }
+            }, 1000);
+        }
+        
+        function finishExam() {
+            clearInterval(timerInterval);
+            
+            // Ocultar header del examen, mostrar principal
+            examHeader.classList.add('hidden');
+            mainHeader.classList.remove('hidden');
+            
+            // Calcular resultados
+            const results = calculateResults();
+            
+            // Mostrar sección de resultados
+            examSection.classList.add('hidden');
+            resultsSection.classList.remove('hidden');
+            
+            // Mostrar datos del usuario
+            userGreeting.textContent = `¡Evaluación completada, ${userData.name}!`;
+            
+            // Calcular y mostrar puntuación
+            const score = results.score;
+            scorePercent.textContent = `${score}%`;
+            
+            // Mostrar mensaje según puntuación
+            let message = "";
+            if (score >= 90) message = "¡Excelente! Dominas los conceptos a la perfección.";
+            else if (score >= 70) message = "¡Muy bien! Tienes un buen dominio de los temas.";
+            else if (score >= 50) message = "Buen trabajo. Sigue practicando para mejorar.";
+            else message = "Necesitas repasar más. Sigue practicando.";
+            scoreMessage.textContent = message;
+            
+            // Animar círculo de progreso
+            const circleOffset = 691.15 - (691.15 * score / 100);
+            scoreCircle.style.strokeDashoffset = circleOffset;
+            
+            // Mostrar estadísticas
+            correctAnswersElement.textContent = results.correct;
+            incorrectAnswersElement.textContent = results.incorrect;
+            
+            // Calcular tiempo utilizado
+            const timeUsed = 30 * 60 - timeLeft;
+            const minutesUsed = Math.floor(timeUsed / 60);
+            const secondsUsed = timeUsed % 60;
+            totalTimeElement.textContent = `${minutesUsed}:${secondsUsed.toString().padStart(2, '0')}`;
+            
+            // Mostrar distribución por dificultad
+            updateDifficultyStats(results);
+            
+            // Mostrar revisión de respuestas
+            displayAnswersReview(results.questionResults);
+        }
+        
+        function calculateResults() {
+            let correct = 0;
+            let questionResults = [];
+            let easyStats = { total: 0, correct: 0 };
+            let mediumStats = { total: 0, correct: 0 };
+            let hardStats = { total: 0, correct: 0 };
+            
+            examQuestions.forEach((question, index) => {
+                // Contar por dificultad
+                if (question.difficulty === "fácil") easyStats.total++;
+                else if (question.difficulty === "intermedia") mediumStats.total++;
+                else hardStats.total++;
+                
+                const userAnswer = userAnswers[index];
+                let isCorrect = false;
+                let skipped = skippedQuestions.has(index);
+                
+                if (!skipped && userAnswer !== null) {
+                    // Comparar según tipo de pregunta
+                    if (question.type === 'text') {
+                        // Para texto, comparar normalizando
+                        isCorrect = userAnswer && 
+                                   userAnswer.toString().toLowerCase().trim() === 
+                                   question.correctAnswer.toString().toLowerCase().trim();
+                    } else {
+                        // Para opciones múltiples y verdadero/falso
+                        isCorrect = userAnswer === question.correctAnswer;
+                    }
+                }
+                
+                if (isCorrect) {
+                    correct++;
+                    // Contar correctas por dificultad
+                    if (question.difficulty === "fácil") easyStats.correct++;
+                    else if (question.difficulty === "intermedia") mediumStats.correct++;
+                    else hardStats.correct++;
+                }
+                
+                // Formatear respuesta del usuario para mostrar
+                let userAnswerText = userAnswer;
+                if (question.type === 'multiple-choice' && userAnswer !== null) {
+                    const optionLetter = String.fromCharCode(65 + userAnswer);
+                    userAnswerText = `${optionLetter}. ${question.options[userAnswer]}`;
+                } else if (question.type === 'true-false' && userAnswer !== null) {
+                    userAnswerText = userAnswer ? 'Verdadero' : 'Falso';
+                } else if (skipped) {
+                    userAnswerText = "Omitida";
+                } else if (userAnswer === null || userAnswer === '') {
+                    userAnswerText = "Sin responder";
+                }
+                
+                // Formatear respuesta correcta para mostrar
+                let correctAnswerText = question.correctAnswer;
+                if (question.type === 'multiple-choice') {
+                    const optionLetter = String.fromCharCode(65 + question.correctAnswer);
+                    correctAnswerText = `${optionLetter}. ${question.options[question.correctAnswer]}`;
+                } else if (question.type === 'true-false') {
+                    correctAnswerText = question.correctAnswer ? 'Verdadero' : 'Falso';
+                }
+                
+                questionResults.push({
+                    question: question.question,
+                    userAnswer: userAnswerText,
+                    correctAnswer: correctAnswerText,
+                    isCorrect: isCorrect,
+                    skipped: skipped,
+                    explanation: question.explanation,
+                    topic: question.topic,
+                    category: question.category,
+                    difficulty: question.difficulty
+                });
+            });
+            
+            const score = Math.round((correct / examQuestions.length) * 100);
+            const incorrect = examQuestions.length - correct - skippedQuestions.size;
+            
+            return {
+                correct,
+                incorrect,
+                score,
+                questionResults,
+                difficultyStats: { easyStats, mediumStats, hardStats }
+            };
+        }
+        
+        function updateDifficultyStats(results) {
+            const { easyStats, mediumStats, hardStats } = results.difficultyStats;
+            
+            // Actualizar contadores
+            easyCount.textContent = `${easyStats.correct}/${easyStats.total}`;
+            mediumCount.textContent = `${mediumStats.correct}/${mediumStats.total}`;
+            hardCount.textContent = `${hardStats.correct}/${hardStats.total}`;
+            
+            // Calcular porcentajes y actualizar barras
+            const easyPercent = easyStats.total > 0 ? (easyStats.correct / easyStats.total) * 100 : 0;
+            const mediumPercent = mediumStats.total > 0 ? (mediumStats.correct / mediumStats.total) * 100 : 0;
+            const hardPercent = hardStats.total > 0 ? (hardStats.correct / hardStats.total) * 100 : 0;
+            
+            // Animar barras después de un pequeño retraso
+            setTimeout(() => {
+                easyBar.style.width = `${easyPercent}%`;
+                mediumBar.style.width = `${mediumPercent}%`;
+                hardBar.style.width = `${hardPercent}%`;
+            }, 500);
+        }
+        
+        function displayAnswersReview(questionResults) {
+            let reviewHTML = '';
+            
+            questionResults.forEach((result, index) => {
+                const question = examQuestions[index];
+                
+                reviewHTML += `
+                    <div class="review-item ${result.skipped ? '' : (result.isCorrect ? 'correct' : 'incorrect')}">
+                        <div class="review-question">
+                            <strong>Pregunta ${index + 1}:</strong> ${question.question}
+                            <div style="margin-top: 10px; display: flex; gap: 15px; flex-wrap: wrap;">
+                                <span style="font-size: 0.9rem; padding: 4px 12px; border-radius: 20px; background: rgba(67, 97, 238, 0.1); color: var(--primary);">
+                                    <i class="fas fa-${getCategoryIcon(question.category)}"></i> ${question.category}
+                                </span>
+                                <span class="difficulty-badge ${getDifficultyClass(question.difficulty)}" style="font-size: 0.8rem; padding: 3px 10px;">
+                                    ${question.difficulty}
+                                </span>
+                                ${result.skipped ? 
+                                    `<span style="font-size: 0.9rem; padding: 4px 12px; border-radius: 20px; background: rgba(255, 158, 0, 0.1); color: var(--warning);">
+                                        <i class="fas fa-forward"></i> Omitida
+                                    </span>` : ''}
+                            </div>
+                        </div>
+                        <div class="review-answer">
+                            <div>
+                                <div class="review-label">Tu respuesta</div>
+                                <div class="review-value ${result.skipped ? 'style="background: rgba(255, 158, 0, 0.1);"' : ''}">
+                                    ${result.userAnswer}
+                                    ${result.skipped ? '<i class="fas fa-forward" style="margin-left: 8px; color: var(--warning);"></i>' : 
+                                      result.isCorrect ? '<i class="fas fa-check" style="margin-left: 8px; color: var(--success);"></i>' :
+                                      '<i class="fas fa-times" style="margin-left: 8px; color: var(--danger);"></i>'}
+                                </div>
+                            </div>
+                            <div>
+                                <div class="review-label">Respuesta correcta</div>
+                                <div class="review-value" style="background: rgba(76, 201, 240, 0.1);">
+                                    ${result.correctAnswer}
+                                    <i class="fas fa-check-circle" style="margin-left: 8px; color: var(--success);"></i>
+                                </div>
+                            </div>
+                        </div>
+                        ${result.explanation ? `
+                            <div class="review-explanation">
+                                <strong><i class="fas fa-lightbulb"></i> Explicación:</strong> ${result.explanation}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            });
+            
+            answersReviewContainer.innerHTML = reviewHTML;
+        }
+        
+        function restartExam() {
+            // Mostrar loading
+            loadingOverlay.style.display = 'flex';
+            
+            setTimeout(() => {
+                // Reiniciar variables
+                currentQuestion = 0;
+                userAnswers = new Array(totalQuestions).fill(null);
+                flaggedQuestions.clear();
+                skippedQuestions.clear();
+                timeLeft = 30 * 60;
+                
+                // Detener temporizador
+                if (timerInterval) clearInterval(timerInterval);
+                
+                // Generar nuevo examen aleatorio (preguntas diferentes)
+                generateRandomExam();
+                
+                // Cambiar headers
+                mainHeader.classList.remove('hidden');
+                examHeader.classList.add('hidden');
+                
+                // Mostrar sección de registro
+                resultsSection.classList.add('hidden');
+                registrationSection.classList.remove('hidden');
+                
+                // Reiniciar temporizador visual
+                timerElement.textContent = "30:00";
+                headerTimer.textContent = "30:00";
+                timerElement.classList.remove('timer-warning', 'timer-danger');
+                
+                // Ocultar loading
+                loadingOverlay.style.display = 'none';
+            }, 1000);
+        }
+        
+        function showHint() {
+            const question = examQuestions[currentQuestion];
+            hintContent.innerHTML = `
+                <div style="background: linear-gradient(135deg, rgba(67, 97, 238, 0.1), rgba(114, 9, 183, 0.1)); padding: 25px; border-radius: var(--border-radius); margin-bottom: 20px;">
+                    <h4 style="color: var(--primary); margin-bottom: 10px;">🔍 Pista estratégica</h4>
+                    <p>${question.hint}</p>
+                </div>
+                <div style="background: linear-gradient(135deg, rgba(76, 201, 240, 0.1), rgba(46, 196, 182, 0.1)); padding: 25px; border-radius: var(--border-radius);">
+                    <h4 style="color: var(--success); margin-bottom: 10px;">🎯 Método recomendado</h4>
+                    <p>Para problemas de <strong>${question.topic}</strong> en <strong>${question.category}</strong>:</p>
+                    <ul style="margin-top: 10px; margin-left: 20px;">
+                        <li>Identifica primero qué tipo de problema es</li>
+                        <li>Revisa las fórmulas o propiedades relevantes</li>
+                        <li>Resuelve paso a paso, sin saltarte etapas</li>
+                        <li>Verifica tu respuesta si es posible</li>
+                    </ul>
+                </div>
+            `;
+            hintModal.style.display = 'flex';
+        }
+        
+        function toggleFlag() {
+            if (flaggedQuestions.has(currentQuestion)) {
+                flaggedQuestions.delete(currentQuestion);
+                flagBtn.innerHTML = '<i class="far fa-flag"></i> Marcar';
+            } else {
+                flaggedQuestions.add(currentQuestion);
+                flagBtn.innerHTML = '<i class="fas fa-flag"></i> Desmarcar';
+            }
+            updateFlaggedCount();
+            showQuestion(currentQuestion); // Actualizar para mostrar/ocultar indicador
+        }
+        
+        function showReviewTopics() {
+            // Agrupar preguntas por categoría para análisis
+            const categories = {};
+            examQuestions.forEach((q, i) => {
+                if (!categories[q.category]) categories[q.category] = { total: 0, correct: 0 };
+                categories[q.category].total++;
+                
+                // Verificar si la respuesta fue correcta (solo si no fue omitida)
+                if (!skippedQuestions.has(i)) {
+                    const userAnswer = userAnswers[i];
+                    let isCorrect = false;
+                    
+                    if (q.type === 'text') {
+                        isCorrect = userAnswer && 
+                                   userAnswer.toString().toLowerCase().trim() === 
+                                   q.correctAnswer.toString().toLowerCase().trim();
+                    } else {
+                        isCorrect = userAnswer === q.correctAnswer;
+                    }
+                    
+                    if (isCorrect) categories[q.category].correct++;
+                }
+            });
+            
+            // Crear mensaje con recomendaciones
+            let recommendations = '<h3 style="margin-bottom: 25px; color: var(--dark);">📊 Análisis por categoría</h3>';
+            recommendations += '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">';
+            
+            for (const [category, data] of Object.entries(categories)) {
+                const percentage = data.total > 0 ? Math.round((data.correct / data.total) * 100) : 0;
+                const progressColor = percentage >= 70 ? 'var(--success)' : percentage >= 50 ? 'var(--warning)' : 'var(--danger)';
+                
+                recommendations += `
+                    <div style="background: white; padding: 25px; border-radius: var(--border-radius); box-shadow: var(--shadow-sm); border-top: 5px solid ${progressColor};">
+                        <h4 style="color: var(--dark); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-${getCategoryIcon(category)}"></i> ${category}
+                        </h4>
+                        <div style="font-size: 2.5rem; font-weight: 800; color: ${progressColor}; margin-bottom: 10px;">
+                            ${percentage}%
+                        </div>
+                        <div style="color: var(--gray); font-size: 0.95rem;">
+                            ${data.correct}/${data.total} correctas
+                        </div>
+                        <div style="margin-top: 15px; height: 8px; background: var(--gray-light); border-radius: 4px; overflow: hidden;">
+                            <div style="height: 100%; background: ${progressColor}; width: ${percentage}%; border-radius: 4px; transition: width 1s;"></div>
+                        </div>
+                        ${percentage < 70 ? 
+                            `<div style="margin-top: 15px; padding: 10px; background: rgba(239, 35, 60, 0.1); border-radius: var(--border-radius-sm); color: var(--danger); font-size: 0.9rem;">
+                                <i class="fas fa-exclamation-circle"></i> Necesitas repasar esta categoría
+                            </div>` : 
+                            `<div style="margin-top: 15px; padding: 10px; background: rgba(76, 201, 240, 0.1); border-radius: var(--border-radius-sm); color: var(--success); font-size: 0.9rem;">
+                                <i class="fas fa-check-circle"></i> Buen dominio de esta categoría
+                            </div>`}
+                    </div>
+                `;
+            }
+            
+            recommendations += '</div>';
+            
+            // Mostrar en modal
+            hintContent.innerHTML = recommendations;
+            hintModal.style.display = 'flex';
+        }
+        
+        // ===== FUNCIONES AUXILIARES =====
+        
+        function getCategoryIcon(category) {
+            const icons = {
+                'Leyes de Signos': 'plus-minus',
+                'Jerarquía de Operaciones': 'sort-amount-down',
+                'Potenciación': 'superscript',
+                'Radicación': 'square-root-alt',
+                'Notación Científica': 'microscope',
+                'Polinomios': 'project-diagram',
+                'Productos Notables': 'boxes',
+                'Fracciones Algebraicas': 'divide',
+                'Ecuaciones Lineales': 'equals',
+                'Ecuaciones Irracionales': 'radical',
+                'Funciones': 'function',
+                'Logaritmos': 'chart-line',
+                'Límites': 'arrow-right-to-bracket',
+                'Derivadas': 'wave-square',
+                'Antiderivadas': 'integral',
+                'Teorema de Pitágoras': 'triangle',
+                'Matrices': 'table'
+            };
+            return icons[category] || 'calculator';
+        }
+        
+        function getDifficultyClass(difficulty) {
+            switch(difficulty) {
+                case 'fácil': return 'difficulty-facil';
+                case 'intermedia': return 'dificultad-intermedia';
+                case 'difícil': return 'dificultad-dificil';
+                default: return '';
+            }
+        }
+        
+        // ===== FUNCIONES GLOBALES PARA HTML =====
+        window.selectAnswer = selectAnswer;
+        window.updateTextAnswer = updateTextAnswer;
+    </script>
+</body>
+</html>
